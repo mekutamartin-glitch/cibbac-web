@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>CIBBAC s.r.o. (PMP) — Průmyslové CNC řezání, 150t výsek, VF svařování & lepení | WEB 02</title>
+  <meta name="description" content="Český B2B zakázkový zpracovatel CIBBAC s.r.o. (tradice PMP od r. 1990, ISO 9001, Horní Cerekev). Velkosériový výsek 150 t, CNC řezání kevlaru a pěn, VF svařování, lepení MELER B4. Úspora prořezu 10–18 %.">
+  <link rel="canonical" href="https://cibbac.cz/">
+  <meta property="og:title" content="CIBBAC s.r.o. (PMP) — Maximum z každého milimetru. Minimum odpadu.">
+  <meta property="og:description" content="Průmyslové CNC řezání, 150t mostové lisy, VF svařování, lepení MELER B4 a frézování PUR pěn pod jednou střechou. Kalkulace úspory prořezu a vzorek zdarma do 48 h.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cibbac.cz/">
+  <meta name="theme-color" content="#090A0D">
+
+  <!-- Favikona SVG -->
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23090A0D'/%3E%3Crect x='3' y='3' width='58' height='58' rx='9' fill='none' stroke='%23FF5500' stroke-width='2.5'/%3E%3Cpath d='M16 44V20h15c6 0 10 3.5 10 9s-4 9-10 9h-8v6h-7zm7-12h7.5c2.4 0 3.8-1.2 3.8-3s-1.4-3-3.8-3H23v6z' fill='%23F3F5F8'/%3E%3Cpath d='M12 52L52 12' stroke='%23FF5500' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%2310B981'/%3E%3C/svg%3E">
+
+  <!-- Bezpečný globální fallback pro obrázky (registrován hned v <head> proti ReferenceError) -->
+  <script>
+    window.handleImgFallback = function (img, label) {
+      if (!img || img.dataset.fallbackDone === '1') return;
+      img.dataset.fallbackDone = '1';
+      const safeLabel = String(label || 'CIBBAC / PMP').replace(/[<>&"']/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0E141F"/>
+            <stop offset="100%" stop-color="#172030"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="360" fill="url(#g)"/>
+        <path d="M0 180 H640 M320 0 V360" stroke="rgba(56,189,248,0.16)" stroke-width="1"/>
+        <rect x="24" y="24" width="592" height="312" rx="12" fill="none" stroke="rgba(255,85,0,0.38)" stroke-dasharray="6 6"/>
+        <text x="320" y="168" text-anchor="middle" fill="#FF5500" font-family="monospace" font-size="15" font-weight="700">CIBBAC s.r.o. // PMP</text>
+        <text x="320" y="198" text-anchor="middle" fill="#F3F5F8" font-family="sans-serif" font-size="18" font-weight="700">${safeLabel}</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    };
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet.js 1.9.4 CSS (Interaktivní mapa logistiky Esri ArcGIS Online) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Three.js r128 (3D WebGL animace výrobních technologií) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090A0D',
+            panel: '#111318',
+            panel2: '#161A23',
+            signal: '#FF5500',
+            emeraldCad: '#10B981',
+            cyanCad: '#38BDF8',
+            ink: '#F3F5F8',
+            muted: '#8E9BAE',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Strukturovaná data JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ManufacturingBusiness",
+    "name": "CIBBAC s.r.o.",
+    "alternateName": "PMP",
+    "url": "https://cibbac.cz/",
+    "foundingDate": "1990",
+    "taxID": "CZ28123506",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Kamenný Vrch 312",
+      "addressLocality": "Horní Cerekev",
+      "postalCode": "394 03",
+      "addressCountry": "CZ"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 49.3198, "longitude": 15.3242 }
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       PEN.DEV V2 — OBSIDIAN VECTOR CANVAS + DYNAMICKÉ MOŘSKÉ VLNY
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #090A0D;
+      --bg-panel: #111318;
+      --border-cad: rgba(255, 255, 255, 0.09);
+      --signal: #FF5500;
+      --emerald: #10B981;
+      --cyan: #38BDF8;
+      --ink: #F3F5F8;
+      --muted: #8E9BAE;
+      --ruler-size: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: #07090E;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 6px; }
+    .skip-link {
+      position: fixed; top: -100px; left: 16px; z-index: 9999;
+      background: var(--signal); color: #090A0D; font-weight: 800;
+      padding: 10px 18px; border-radius: 8px; transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 14px; }
+
+    /* 1. DYNAMICKÁ PODKLADOVÁ BARVA: Hluboký obsidián + ocelová modř + petrolej + měděný záblesk */
+    .dynamic-ocean-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 55% at 15% 15%, rgba(13, 24, 38, 0.92) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 50% at 85% 25%, rgba(11, 31, 38, 0.85) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at 75% 80%, rgba(255, 85, 0, 0.13) 0%, transparent 62%),
+        radial-gradient(ellipse 50% 40% at 20% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+        linear-gradient(160deg, #07090E 0%, #0D1826 42%, #0B1F26 72%, #07090E 100%);
+    }
+
+    /* Plynule animované vícevrstvé sinusové vlny (HTML5 Canvas) */
+    #oceanWavesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* CAD Plátno nad vlnami: 24px tečky + 120px křížková mřížka */
+    .cad-canvas-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 24px 24px, 120px 120px, 120px 120px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+    }
+
+    /* Živá CAD pravítka (Desktop >= 900px) */
+    .cad-ruler-top, .cad-ruler-left, .cad-ruler-corner { display: none; }
+    @media (min-width: 900px) {
+      body { padding-left: var(--ruler-size); }
+      .cad-ruler-corner {
+        display: flex; align-items: center; justify-content: center;
+        position: fixed; top: 64px; left: 0; width: var(--ruler-size); height: var(--ruler-size);
+        background: rgba(13, 15, 20, 0.94); border-right: 1px solid var(--border-cad); border-bottom: 1px solid var(--border-cad);
+        z-index: 45; font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--signal);
+      }
+      .cad-ruler-top {
+        display: block; position: fixed; top: 64px; left: var(--ruler-size); right: 0; height: var(--ruler-size);
+        background: rgba(13, 15, 20, 0.88); backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-cad); z-index: 44; pointer-events: none; overflow: hidden;
+      }
+      .cad-ruler-left {
+        display: block; position: fixed; top: calc(64px + var(--ruler-size)); left: 0; bottom: 0; width: var(--ruler-size);
+        background: rgba(13, 15, 20, 0.88); backdrop-filter: blur(8px);
+        border-right: 1px solid var(--border-cad); z-index: 44; pointer-events: none; overflow: hidden;
+      }
+    }
+
+    /* Bento Panely (#111318 s lehkým backdrop-filter: blur(12px) pro 100% kontrast) */
+    .bento-card {
+      position: relative;
+      background: rgba(17, 19, 24, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-cad);
+      border-radius: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px rgba(0, 0, 0, 0.42);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .cad-handle {
+      position: absolute; width: 6px; height: 6px;
+      background: var(--bg-obsidian); border: 1.5px solid rgba(255, 255, 255, 0.34);
+      z-index: 10; pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .cad-handle.tl { top: -3px; left: -3px; }
+    .cad-handle.tr { top: -3px; right: -3px; }
+    .cad-handle.bl { bottom: -3px; left: -3px; }
+    .cad-handle.br { bottom: -3px; right: -3px; }
+
+    /* Signální oranžová tlačítka: VŽDY tmavý text #090A0D (WCAG AAA) */
+    .btn-signal {
+      background: linear-gradient(135deg, #FF661A 0%, #FF5500 100%);
+      color: #090A0D !important; font-weight: 800;
+      border: 1px solid rgba(255, 160, 110, 0.45);
+      box-shadow: 0 6px 24px rgba(255, 85, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-signal:hover {
+      transform: translateY(-2px); filter: brightness(1.08);
+      box-shadow: 0 10px 30px rgba(255, 85, 0, 0.45); color: #090A0D !important;
+    }
+
+    /* ==========================================================================
+       UNIKÁTNÍ KREATIVNÍ HOVER EFEKTY KAPITOL
+       ========================================================================== */
+    /* CH_01: Kurzorový laserový reflektor + vysunutí kotevních rohů */
+    .hover-ch01 { overflow: visible; }
+    .hover-ch01::before {
+      content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 85, 0, 0.18), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
+    }
+    .hover-ch01:hover::before { opacity: 1; }
+    .hover-ch01:hover { border-color: rgba(255, 85, 0, 0.55); }
+    .hover-ch01:hover .cad-handle { border-color: var(--signal); background: var(--signal); }
+    .hover-ch01:hover .cad-handle.tl { transform: translate(-4px, -4px); }
+    .hover-ch01:hover .cad-handle.tr { transform: translate(4px, -4px); }
+    .hover-ch01:hover .cad-handle.bl { transform: translate(-4px, 4px); }
+    .hover-ch01:hover .cad-handle.br { transform: translate(4px, 4px); }
+
+    /* CH_02: CNC laserový skenovací paprsek + zoom reálné fotografie stroje */
+    .hover-ch02 { overflow: hidden; }
+    .hover-ch02::after {
+      content: ""; position: absolute; left: 0; right: 0; top: -12%; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--signal), var(--cyan), transparent);
+      box-shadow: 0 0 18px var(--signal), 0 0 28px var(--cyan); opacity: 0; pointer-events: none; z-index: 20;
+    }
+    .hover-ch02:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-4px); }
+    .hover-ch02:hover::after { opacity: 1; animation: cncScanBeam 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+    .hover-ch02 .machine-photo { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease; }
+    .hover-ch02:hover .machine-photo { transform: scale(1.07); filter: brightness(1.08) contrast(1.05); }
+    @keyframes cncScanBeam { 0% { top: -5%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 105%; opacity: 0; } }
+
+    /* CH_03: Kinetický kmitací břit & diagonální světelný záblesk */
+    .hover-ch03 { overflow: hidden; }
+    .hover-ch03::before {
+      content: ""; position: absolute; top: 0; left: -130%; width: 65%; height: 100%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 85, 0, 0.22) 50%, rgba(255, 255, 255, 0.16) 54%, transparent 80%);
+      transform: skewX(-18deg); pointer-events: none; transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hover-ch03:hover::before { left: 155%; }
+    .hover-ch03:hover { border-color: rgba(255, 85, 0, 0.6); transform: translateX(4px); }
+    .hover-ch03:hover .blade-osc { animation: bladeVibrate 0.22s linear infinite; color: var(--signal); }
+    @keyframes bladeVibrate { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+
+    /* CH_04: Smaragdovo-oranžový gradientní energetický rám & 3D levitace */
+    .hover-ch04 { position: relative; z-index: 1; transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease; }
+    .hover-ch04::before {
+      content: ""; position: absolute; inset: -1.5px; border-radius: 15px; padding: 1.5px;
+      background: linear-gradient(135deg, #10B981, #38BDF8, #FF5500);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .hover-ch04:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 18px 40px rgba(16, 185, 129, 0.18), 0 8px 24px rgba(255, 85, 0, 0.15); }
+    .hover-ch04:hover::before { opacity: 1; }
+
+    /* CH_06: Skleněný hranolový odlesk (Prism Sheen) & sevření zaměřovacích rohů */
+    .hover-ch06 { overflow: hidden; }
+    .hover-ch06::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      background: linear-gradient(125deg, transparent 30%, rgba(56, 189, 248, 0.14) 48%, rgba(255, 255, 255, 0.14) 52%, transparent 70%);
+      transform: translateX(-110%); transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hover-ch06:hover::before { transform: translateX(110%); }
+    .hover-ch06:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-4px); }
+    .hover-ch06 .reticle {
+      position: absolute; width: 12px; height: 12px; pointer-events: none; z-index: 15;
+      border-color: rgba(255, 255, 255, 0.25); transition: all 0.28s ease;
+    }
+    .hover-ch06 .reticle.tl { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
+    .hover-ch06 .reticle.tr { top: 8px; right: 8px; border-top: 2px solid; border-right: 2px solid; }
+    .hover-ch06 .reticle.bl { bottom: 8px; left: 8px; border-bottom: 2px solid; border-left: 2px solid; }
+    .hover-ch06 .reticle.br { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
+    .hover-ch06:hover .reticle { border-color: var(--signal); width: 16px; height: 16px; }
+    .hover-ch06:hover .reticle.tl { top: 12px; left: 12px; }
+    .hover-ch06:hover .reticle.tr { top: 12px; right: 12px; }
+    .hover-ch06:hover .reticle.bl { bottom: 12px; left: 12px; }
+    .hover-ch06:hover .reticle.br { bottom: 12px; right: 12px; }
+
+    /* CH_07: Šířící se signální rádiová vlna & magnetické pootočení ikony */
+    .hover-ch07 { overflow: hidden; }
+    .hover-ch07 .signal-ripple {
+      position: absolute; left: 32px; top: 50%; width: 10px; height: 10px;
+      border-radius: 999px; border: 1.5px solid rgba(56, 189, 248, 0.65);
+      transform: translate(-50%, -50%) scale(0.5); opacity: 0; pointer-events: none;
+    }
+    .hover-ch07:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-3px); }
+    .hover-ch07:hover .signal-ripple { animation: radioRipple 0.9s ease-out infinite; }
+    .hover-ch07 .social-ico { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease; }
+    .hover-ch07:hover .social-ico { transform: rotate(-8deg) scale(1.1); border-color: var(--signal); }
+    @keyframes radioRipple { 0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(11); } }
+
+    /* CH_08: Posuvný měřicí kalibr & rozsvícení majáku kontaktu */
+    .hover-ch08 { overflow: hidden; }
+    .hover-ch08::before {
+      content: ""; position: absolute; top: 12%; bottom: 12%; left: 0; width: 3px;
+      background: linear-gradient(180deg, var(--signal), var(--emerald));
+      transform: scaleY(0.25); transform-origin: center; border-radius: 0 4px 4px 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .hover-ch08:hover { border-color: rgba(255, 85, 0, 0.5); transform: translateX(4px); }
+    .hover-ch08:hover::before { transform: scaleY(1); box-shadow: 0 0 14px var(--signal); }
+    .hover-ch08:hover .contact-beacon { box-shadow: 0 0 14px var(--emerald); transform: scale(1.25); }
+    .contact-beacon { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+
+    /* Vlastní styl posuvníků (CAD range slider) */
+    input[type="range"].cad-range {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+      background: rgba(255, 255, 255, 0.12); border-radius: 999px; outline: none;
+    }
+    input[type="range"].cad-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--signal); border: 2px solid #090A0D; cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.25); transition: transform 0.15s ease;
+    }
+    input[type="range"].cad-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    /* Leaflet tmavý styling pro HUD popup a mapový kontejner */
+    .leaflet-container { background: #090C11 !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    .leaflet-popup-content-wrapper {
+      background: rgba(17, 19, 24, 0.96) !important; color: #F3F5F8 !important;
+      border: 1px solid rgba(255, 85, 0, 0.45) !important; border-radius: 10px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+    }
+    .leaflet-popup-tip { background: rgba(17, 19, 24, 0.96) !important; }
+    .leaflet-control-attribution {
+      background: rgba(9, 10, 13, 0.78) !important; color: #8E9BAE !important; font-size: 9px !important;
+    }
+    .leaflet-control-attribution a { color: #38BDF8 !important; }
+
+    /* Pulzující značka závodu Horní Cerekev na mapě */
+    .hc-pulse-marker { position: relative; width: 22px; height: 22px; }
+    .hc-pulse-dot {
+      position: absolute; inset: 4px; border-radius: 50%; background: #FF5500;
+      border: 2px solid #F3F5F8; box-shadow: 0 0 14px #FF5500;
+    }
+    .hc-pulse-ring {
+      position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #FF5500;
+      animation: mapPulse 2s ease-out infinite;
+    }
+    @keyframes mapPulse { 0% { transform: scale(0.6); opacity: 0.95; } 100% { transform: scale(2.2); opacity: 0; } }
+
+    /* Animace řezu v SVG nestingu */
+    @keyframes cutPartGlow {
+      0% { stroke: #10B981; stroke-width: 1.6; }
+      45% { stroke: #FF5500; stroke-width: 2.8; filter: drop-shadow(0 0 6px #FF5500); }
+      100% { stroke: #10B981; stroke-width: 1.6; }
+    }
+    .cut-part-active { animation: cutPartGlow 0.55s ease forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-signal selection:text-obsidian">
+  <a href="#main-content" class="skip-link">Přeskočit na hlavní obsah</a>
+
+  <!-- 1. DYNAMICKÁ PODKLADOVÁ BARVA + MOŘSKÉ VLNY + CAD MŘÍŽKA -->
+  <div class="dynamic-ocean-backdrop" aria-hidden="true"></div>
+  <canvas id="oceanWavesCanvas" aria-hidden="true"></canvas>
+  <div class="cad-canvas-grid" aria-hidden="true"></div>
+
+  <!-- Živá CAD pravítka (Desktop >= 900px) -->
+  <div class="cad-ruler-corner" aria-hidden="true">mm</div>
+  <div class="cad-ruler-top" aria-hidden="true"><canvas id="rulerTopCanvas" class="w-full h-full block"></canvas></div>
+  <div class="cad-ruler-left" aria-hidden="true"><canvas id="rulerLeftCanvas" class="w-full h-full block"></canvas></div>
+
+  <!-- HLAVNÍ NAVIGACE (bez čísel před názvy) -->
+  <header class="fixed top-0 left-0 right-0 h-16 z-50 bg-[#090A0D]/88 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-[1440px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+      <a href="#uvod" class="flex items-center gap-3 group shrink-0">
+        <div class="w-9 h-9 rounded-lg bg-panel2 border border-signal/50 flex items-center justify-center relative overflow-hidden">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" aria-hidden="true">
+            <path d="M8 26V10h9c3.8 0 6.5 2.2 6.5 5.6S20.8 21 17 21h-4.5v5H8zm4.5-8.5h4.2c1.5 0 2.4-.7 2.4-1.9s-.9-1.9-2.4-1.9h-4.2v3.8z" fill="#F3F5F8"/>
+            <path d="M6 30L30 6" stroke="#FF5500" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="28" cy="28" r="3" fill="#10B981"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base text-ink">CIBBAC</span>
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-signal/15 text-signal border border-signal/35 font-bold">PMP 1990</span>
+          </div>
+          <div class="font-mono text-[10px] text-muted hidden sm:block">ISO 9001 • HORNÍ CEREKEV</div>
+        </div>
+      </a>
+
+      <nav aria-label="Hlavní navigace" class="hidden xl:flex items-center gap-1 text-xs font-medium text-muted">
+        <a href="#uvod" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_01">Úvod</a>
+        <a href="#stroje" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_02">Stroje</a>
+        <a href="#videa" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_03">Videa</a>
+        <a href="#ekonomika" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_04">Úspora</a>
+        <a href="#obory" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_06">Obory</a>
+        <a href="#komunita" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_07">Komunita</a>
+        <a href="#kontakt" class="px-2.5 py-1.5 rounded-lg hover:text-ink hover:bg-white/5 transition" data-i18n="nav_08">Kontakt</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div id="hudCoords" class="hidden 2xl:flex items-center gap-1.5 font-mono text-[11px] text-cyanCad bg-panel px-2.5 py-1 rounded-lg border border-white/10">
+          <span>X:0000</span><span class="text-white/25">|</span><span>Y:0000</span>
+        </div>
+
+        <div class="flex items-center bg-panel border border-white/10 rounded-lg p-0.5 font-mono text-[11px]" role="group" aria-label="Přepínač jazyka">
+          <button type="button" onclick="setLanguage('cs')" data-lang-btn="cs" class="px-2 py-1 rounded bg-signal text-obsidian font-bold transition">CZ</button>
+          <button type="button" onclick="setLanguage('en')" data-lang-btn="en" class="px-2 py-1 rounded text-muted hover:text-ink transition">EN</button>
+          <button type="button" onclick="setLanguage('de')" data-lang-btn="de" class="px-2 py-1 rounded text-muted hover:text-ink transition">DE</button>
+        </div>
+
+        <button type="button" onclick="openCmdPalette()" class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-panel border border-white/10 hover:border-signal/60 text-xs text-muted hover:text-ink transition" aria-label="Otevřít rychlé vyhledávání">
+          <span data-i18n="cmd_btn">Hledat</span>
+          <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-ink">⌘K</kbd>
+        </button>
+
+        <a href="#kontakt" class="btn-signal px-3.5 py-2 rounded-lg text-xs sm:text-sm whitespace-nowrap" data-i18n="nav_cta">Kalkulace do 48 h</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="pt-24 sm:pt-28 pb-20">
+    <!-- ======================================================================
+         KAPITOLA 01 — HERO & LIVE CAD MEDIA INSPEKTOR (#uvod)
+         Hover CH_01: Kurzorový laserový reflektor + vysunutí kotevních rohů
+         ====================================================================== -->
+    <section id="uvod" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-panel/90 border border-emeraldCad/35 font-mono text-[11px] text-emeraldCad">
+            <span class="w-2 h-2 rounded-full bg-emeraldCad animate-pulse"></span>
+            <span data-i18n="hero_badge">ISO 9001 • TRADICE PMP OD R. 1990 • 100% B2B</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-ink" data-i18n="hero_h1">
+            Maximum z každého milimetru. <span class="text-signal">Minimum odpadu.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl" data-i18n="hero_sub">
+            Čistě B2B zakázkový zpracovatel v Horní Cerekvi. Kombinujeme velkosériový výsek na <strong class="text-ink">150t mostových lisech</strong>, přesné <strong class="text-ink">CNC řezání kevlaru a pěn</strong>, VF svařování, lepení MELER B4 i frézování. Optimalizací nářezových plánů šetříme <strong class="text-emeraldCad">10–18 % suroviny</strong>.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#kontakt" class="btn-signal px-6 py-3.5 rounded-xl text-sm sm:text-base inline-flex items-center gap-2">
+              <span data-i18n="hero_cta1">Spočítat úsporu & vzorek zdarma</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#ekonomika" class="px-5 py-3.5 rounded-xl bg-panel/90 border border-white/15 hover:border-cyanCad/60 text-sm sm:text-base font-semibold text-ink transition inline-flex items-center gap-2">
+              <span class="font-mono text-cyanCad">CAD</span>
+              <span data-i18n="hero_cta2">Simulátor úspory prořezu</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+            <div class="bento-card hover-ch01 p-4" data-spotlight>
+              <span class="cad-handle tl"></span><span class="cad-handle tr"></span><span class="cad-handle bl"></span><span class="cad-handle br"></span>
+              <div class="font-mono text-[10px] text-muted uppercase">Úspora suroviny</div>
+              <div class="text-2xl font-extrabold text-emeraldCad mt-1">10–18 %</div>
+              <div class="text-[11px] text-muted mt-0.5">vs. běžný výsek</div>
+            </div>
+            <div class="bento-card hover-ch01 p-4" data-spotlight>
+              <span class="cad-handle tl"></span><span class="cad-handle tr"></span><span class="cad-handle bl"></span><span class="cad-handle br"></span>
+              <div class="font-mono text-[10px] text-muted uppercase">Max. tlak lisů</div>
+              <div class="text-2xl font-extrabold text-signal mt-1">150 t</div>
+              <div class="text-[11px] text-muted mt-0.5">SANDT / SA 150</div>
+            </div>
+            <div class="bento-card hover-ch01 p-4" data-spotlight>
+              <span class="cad-handle tl"></span><span class="cad-handle tr"></span><span class="cad-handle bl"></span><span class="cad-handle br"></span>
+              <div class="font-mono text-[10px] text-muted uppercase">CNC přesnost</div>
+              <div class="text-2xl font-extrabold text-cyanCad mt-1">±0.15 mm</div>
+              <div class="text-[11px] text-muted mt-0.5">nulové třepení</div>
+            </div>
+            <div class="bento-card hover-ch01 p-4" data-spotlight>
+              <span class="cad-handle tl"></span><span class="cad-handle tr"></span><span class="cad-handle bl"></span><span class="cad-handle br"></span>
+              <div class="font-mono text-[10px] text-muted uppercase">Vzorek zdarma</div>
+              <div class="text-2xl font-extrabold text-ink mt-1">48 h</div>
+              <div class="text-[11px] text-muted mt-0.5">z DXF + 2 m mat.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pravý sloupec: HERO CAD MEDIA INSPECTOR s reálnými fotografiemi + klik na VIDEO MODAL -->
+        <div class="lg:col-span-6">
+          <div class="bento-card hover-ch01 p-4 sm:p-5" data-spotlight>
+            <span class="cad-handle tl"></span><span class="cad-handle tr"></span><span class="cad-handle bl"></span><span class="cad-handle br"></span>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldCad"></span>
+                <span class="font-mono text-xs font-semibold text-ink">LIVE_CAD_MEDIA_INSPECTOR.v2</span>
+              </div>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-signal/15 text-signal border border-signal/35">KLIKNI PRO VIDEO + DETAIL</span>
+            </div>
+
+            <!-- 4 přepínače technologií -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-3" role="tablist" aria-label="Režimy Media Inspectoru">
+              <button type="button" onclick="setHeroMedia(0)" data-hero-mode="0" class="font-mono text-[11px] px-2 py-2 rounded-lg bg-signal text-obsidian font-bold transition">01 CNC Kevlar</button>
+              <button type="button" onclick="setHeroMedia(1)" data-hero-mode="1" class="font-mono text-[11px] px-2 py-2 rounded-lg bg-panel2 text-muted hover:text-ink border border-white/10 transition">02 150t SANDT</button>
+              <button type="button" onclick="setHeroMedia(2)" data-hero-mode="2" class="font-mono text-[11px] px-2 py-2 rounded-lg bg-panel2 text-muted hover:text-ink border border-white/10 transition">03 MELER B4</button>
+              <button type="button" onclick="setHeroMedia(3)" data-hero-mode="3" class="font-mono text-[11px] px-2 py-2 rounded-lg bg-panel2 text-muted hover:text-ink border border-white/10 transition">04 Fréza PUR</button>
+            </div>
+
+            <!-- Reálná fotografie s technickým HUD overlayem (klik otevře podrobný Video Modal) -->
+            <div onclick="openHeroActiveDetail()" role="button" tabindex="0" class="group relative rounded-xl overflow-hidden bg-[#07080B] border border-white/15 aspect-[16/10] cursor-pointer">
+              <img id="heroMediaImg" src="https://i.ytimg.com/vi/jMIrzWI4bdM/hqdefault.jpg" alt="CNC Cutter GERBER S91" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="handleImgFallback(this, 'CNC Cutter GERBER S91')">
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/25 to-obsidian/40"></div>
+
+              <div class="absolute top-3 left-3 font-mono text-[10px] bg-obsidian/85 border border-white/15 px-2.5 py-1 rounded text-cyanCad" id="heroCanvasTag">
+                GERBER S91 • STŮL 180×700 cm • NÁLOŽ 5 cm
+              </div>
+              <div class="absolute top-3 right-3 font-mono text-[10px] bg-signal text-obsidian font-extrabold px-2.5 py-1 rounded shadow-lg">
+                ▶ VIDEO + DETAIL
+              </div>
+
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full bg-signal/95 text-obsidian flex items-center justify-center shadow-[0_0_30px_rgba(255,85,0,0.65)] group-hover:scale-110 transition">
+                  <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                <div id="heroMediaTitle" class="font-bold text-sm text-ink truncate">CNC Cutter GERBER S91 — Vícevrstvý řez kevlaru</div>
+                <span class="font-mono text-[10px] text-emeraldCad bg-obsidian/85 border border-emeraldCad/35 px-2 py-0.5 rounded shrink-0">ONLINE</span>
+              </div>
+            </div>
+
+            <!-- Telemetrie -->
+            <div class="grid grid-cols-3 gap-2 mt-3 font-mono text-xs">
+              <div class="bg-panel2 rounded-lg p-2.5 border border-white/5">
+                <div class="text-[10px] text-muted">PRACOVNÍ PLOCHA</div>
+                <div id="heroTelSpeed" class="text-ink font-bold mt-0.5">180 × 700 cm</div>
+              </div>
+              <div class="bg-panel2 rounded-lg p-2.5 border border-white/5">
+                <div class="text-[10px] text-muted">PŘÍTLAK / VÝKON</div>
+                <div id="heroTelForce" class="text-signal font-bold mt-0.5">Nálož 5 cm</div>
+              </div>
+              <div class="bg-panel2 rounded-lg p-2.5 border border-white/5">
+                <div class="text-[10px] text-muted">TOLERANCE</div>
+                <div id="heroTelTol" class="text-emeraldCad font-bold mt-0.5">±0.15 mm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KAPITOLA 02 — STROJNÍ PARK (12 STROJŮ S REÁLNÝMI FOTOGRAFIEMI + VIDEO MODAL)
+         Hover CH_02: CNC laserový skenovací paprsek + zoom fotografie
+         ====================================================================== -->
+    <section id="stroje" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-xs text-signal uppercase tracking-wider mb-1">// CH_02 • STROJNÍ PARK & TECHNOLOGIE</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink" data-i18n="sec2_h2">12 strojů a systémů pod jednou střechou</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Kliknutím na libovolný stroj otevřete podrobný technický náhled včetně videa dané technologie v akci.
+        </p>
+      </div>
+
+      <!-- R&D Material Matcher -->
+      <div class="bento-card p-5 mb-6 border-cyanCad/25">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="font-mono text-xs text-cyanCad font-semibold">R&D_MATERIAL_MATCHER // JAKÝ MATERIÁL ZPRACOVÁVÁTE?</div>
+          <button type="button" onclick="resetMachineFilter()" class="font-mono text-[11px] text-muted hover:text-ink underline">Zobrazit všech 12 strojů</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="runMaterialMatcher('kevlar')" class="px-3.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-semibold text-ink transition">🛡️ Balistický Kevlar / Aramid</button>
+          <button type="button" onclick="runMaterialMatcher('automotive')" class="px-3.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-semibold text-ink transition">🚗 Automotive PUR pěna & Izolace</button>
+          <button type="button" onclick="runMaterialMatcher('houby')" class="px-3.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-semibold text-ink transition">🧽 Mycí houby & Abraziva</button>
+          <button type="button" onclick="runMaterialMatcher('kozenka')" class="px-3.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-semibold text-ink transition">🧵 Koženka / PVC / Fólie</button>
+          <button type="button" onclick="runMaterialMatcher('filc')" class="px-3.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-semibold text-ink transition">🏭 Technický filc / Pryž / Textil</button>
+        </div>
+        <div id="matcherResult" class="hidden mt-4 p-3.5 rounded-xl bg-emeraldCad/10 border border-emeraldCad/35 text-xs sm:text-sm text-ink flex flex-col sm:flex-row sm:items-center justify-between gap-3" aria-live="polite">
+          <div>
+            <span class="font-mono text-emeraldCad font-bold" id="matcherChain"></span>
+            <p class="text-muted mt-1" id="matcherBenefit"></p>
+          </div>
+          <a href="#kontakt" onclick="prefillInquiryFromMatcher()" class="btn-signal px-4 py-2 rounded-lg text-xs shrink-0 text-center">Poptat tento řetězec →</a>
+        </div>
+      </div>
+
+      <!-- ARIA Tablist filtr 6 kategorií (celkem 12 strojů/systémů) -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Filtr kategorií strojního parku">
+        <button type="button" role="tab" aria-selected="true" onclick="filterMachines('all')" data-cat-btn="all" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-signal text-obsidian font-bold transition">Vše (12)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterMachines('lisy')" data-cat-btn="lisy" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition">Mostové lisy (3)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterMachines('cnc')" data-cat-btn="cnc" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition">CNC Cuttery (2)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterMachines('vf')" data-cat-btn="vf" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition">VF Svařování (2)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterMachines('lepeni')" data-cat-btn="lepeni" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition">Lepení MELER (1)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterMachines('freza')" data-cat-btn="freza" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition">Frézování PUR (1)</button>
+        <button type="button" role="tab" aria-selected="false" onclick="filterMachines('cad')" data-cat-btn="cad" class="px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition">CAD/CAM (3)</button>
+      </div>
+
+      <!-- Grid 12 strojů s reálnými fotkami -->
+      <div id="machinesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ======================================================================
+         KAPITOLA 03 — VÝROBA V POHYBU: 3D WEBGL ANIMACE & GDPR 2-CLICK (#videa)
+         Hover CH_03: Kinetický kmitací břit & diagonální světelný záblesk
+         ====================================================================== -->
+    <section id="videa" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-xs text-signal uppercase tracking-wider mb-1">// CH_03 • VÝROBA V POHYBU</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink" data-i18n="sec3_h2">Technologie v reálném nasazení</h2>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <span class="px-2.5 py-1 rounded bg-emeraldCad/15 text-emeraldCad border border-emeraldCad/30">GDPR 2-CLICK</span>
+          <span class="px-2.5 py-1 rounded bg-cyanCad/15 text-cyanCad border border-cyanCad/30">3D WEBGL 60FPS</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 bento-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="font-mono text-xs text-ink font-semibold" id="videoActiveTitle">01 // CNC řezání balistických a technických tkanin</div>
+            <div class="flex items-center gap-1.5 bg-panel2 p-1 rounded-lg border border-white/10 font-mono text-[11px]">
+              <button type="button" onclick="setVideoMode('sim')" id="btnModeSim" class="px-2.5 py-1 rounded bg-signal text-obsidian font-bold">3D Animace</button>
+              <button type="button" onclick="setVideoMode('yt')" id="btnModeYt" class="px-2.5 py-1 rounded text-muted hover:text-ink">YouTube (2-Click)</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-[#06070A] border border-white/10 aspect-video">
+            <div id="videoSimWrap" class="absolute inset-0 flex flex-col cursor-grab active:cursor-grabbing">
+              <canvas id="videoSimCanvas" class="w-full h-full block"></canvas>
+              <div class="absolute top-3 left-3 pointer-events-none flex flex-wrap items-center gap-2">
+                <span id="sim3dTelemetry" class="font-mono text-[10px] bg-obsidian/85 border border-cyanCad/40 text-cyanCad px-2.5 py-1 rounded">GERBER S91 • 3D CNC CUTTER • KEVLAR ±0.15 mm</span>
+              </div>
+              <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                <span class="hidden sm:inline font-mono text-[10px] bg-obsidian/80 border border-white/15 text-muted px-2 py-1 rounded pointer-events-none">⟲ Táhni pro 3D rotaci</span>
+                <button type="button" onclick="reset3DCamera()" class="font-mono text-[10px] bg-obsidian/85 border border-signal/40 text-signal hover:bg-signal hover:text-obsidian px-2 py-1 rounded transition">↺ Kamera</button>
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent p-3 sm:p-4 flex items-center gap-3">
+                <button type="button" id="vidPlayBtn" onclick="toggleVideoPlay()" class="btn-signal px-3 py-1.5 rounded-lg font-mono text-xs">⏸ Pauza</button>
+                <input type="range" id="vidTimeline" min="0" max="100" value="0" class="cad-range flex-1" aria-label="Časová osa 3D animace" oninput="seekVideoSim(this.value)">
+                <span id="vidTimeLabel" class="font-mono text-[11px] text-ink w-20 text-right">00:00 / 00:30</span>
+              </div>
+            </div>
+
+            <div id="videoYtWrap" class="hidden absolute inset-0 bg-panel flex flex-col items-center justify-center p-6 text-center">
+              <div id="ytConsentBox" class="max-w-md space-y-3">
+                <div class="font-mono text-xs text-signal">GDPR 2-CLICK OCHRANA SOUKROMÍ</div>
+                <p class="text-sm text-muted">
+                  Načtením přehrávače YouTube (<code class="text-ink">youtube-nocookie.com</code>) dojde ke spojení se servery Google.
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 pt-2">
+                  <button type="button" onclick="loadYouTubeIframe()" class="btn-signal px-4 py-2 rounded-lg text-xs">Načíst YouTube přehrávač</button>
+                  <a id="ytDirectLinkConsent" href="https://www.youtube.com/watch?v=jMIrzWI4bdM" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-panel2 border border-white/15 text-xs text-ink hover:border-signal transition">Otevřít na YouTube ↗</a>
+                </div>
+              </div>
+              <div id="ytIframeMount" class="hidden w-full h-full"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-3 border-t border-white/10 text-xs">
+            <span class="text-muted font-mono" id="videoTechMeta">ID: jMIrzWI4bdM • Gerber S91 / Bullmer ProCut 5000</span>
+            <a id="ytDirectLinkBar" href="https://www.youtube.com/watch?v=jMIrzWI4bdM" target="_blank" rel="noopener noreferrer" class="font-mono text-signal hover:underline font-semibold">
+              Přehrát originální video na YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3">
+          <button type="button" onclick="selectVideoChapter(0)" data-vid-card="0" class="w-full text-left bento-card hover-ch03 p-4 border-signal/60">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-[11px] text-signal font-bold">KAPITOLA 01 • CNC</span>
+              <span class="blade-osc font-mono text-xs text-muted">▼ BŘIT</span>
+            </div>
+            <h3 class="font-bold text-ink text-sm">Přesné CNC řezání kevlaru & textilií</h3>
+            <p class="text-xs text-muted mt-1">Gerber S91 & Bullmer ProCut 5000 — nulové třepení vláken, 0 Kč za raznice.</p>
+          </button>
+
+          <button type="button" onclick="selectVideoChapter(1)" data-vid-card="1" class="w-full text-left bento-card hover-ch03 p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-[11px] text-cyanCad font-bold">KAPITOLA 02 • 150 t LIS</span>
+              <span class="blade-osc font-mono text-xs text-muted">▼ LIS</span>
+            </div>
+            <h3 class="font-bold text-ink text-sm">Velkosériový výsek na mostových lisech</h3>
+            <p class="text-xs text-muted mt-1">SANDT 160×200 cm & SA 150 — rychlá sériová produkce s optimalizací odpadu.</p>
+          </button>
+
+          <button type="button" onclick="selectVideoChapter(2)" data-vid-card="2" class="w-full text-left bento-card hover-ch03 p-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-mono text-[11px] text-emeraldCad font-bold">KAPITOLA 03 • KOMPLETACE</span>
+              <span class="blade-osc font-mono text-xs text-muted">▼ SVÁR</span>
+            </div>
+            <h3 class="font-bold text-ink text-sm">Lepení MELER B4, VF svařování & Fréza</h3>
+            <p class="text-xs text-muted mt-1">Vícevrstvé sendvičové díly a tvarované PUR pěny dodávané na klíč.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KAPITOLA 04 — EKONOMIKA PROŘEZU: NÁROČNĚJŠÍ TVARY ŘEZŮ & ROI (#ekonomika)
+         Hover CH_04: Smaragdovo-oranžový gradientní rám & 3D levitace
+         ====================================================================== -->
+    <section id="ekonomika" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="font-mono text-xs text-signal uppercase tracking-wider mb-1">// CH_04 • EKONOMIKA PROŘEZU & ROI</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink" data-i18n="sec4_h2">Odpad je váš ztracený zisk. My ho vracíme zpět.</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          U technických pěn a aramidů tvoří surovina až 70 % ceny dílu. Porovnejte běžný výsek náročných tvarů s naším 180° zámkovým nestingem.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div class="xl:col-span-7 bento-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              <button type="button" onclick="setNestingView('std')" data-nest-btn="std" class="px-3 py-1.5 rounded-lg bg-panel2 border border-white/10 text-muted hover:text-ink">Běžný (73 % / 6 ks)</button>
+              <button type="button" onclick="setNestingView('opt')" data-nest-btn="opt" class="px-3 py-1.5 rounded-lg bg-panel2 border border-white/10 text-muted hover:text-ink">CIBBAC (89 % / 8 ks)</button>
+              <button type="button" onclick="setNestingView('split')" data-nest-btn="split" class="px-3 py-1.5 rounded-lg bg-signal text-obsidian font-bold">Split Porovnání</button>
+            </div>
+            <button type="button" onclick="animateCutPath()" class="font-mono text-[11px] px-3 py-1.5 rounded-lg bg-emeraldCad/15 text-emeraldCad border border-emeraldCad/40 hover:bg-emeraldCad/25 transition">
+              ▶ Simulovat řeznou dráhu
+            </button>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-[#07090D] border border-white/10">
+            <svg id="nestingSvg" viewBox="0 0 720 440" class="w-full h-auto block" role="img" aria-label="Inženýrský CAD výkres porovnání běžného výseku a optimalizovaného nestingu CIBBAC pro náročné tvarové díly">
+              <defs>
+                <pattern id="wasteHatchRed" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(239,68,68,0.28)" stroke-width="2"/>
+                </pattern>
+                <pattern id="wasteHatchGreen" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(16,185,129,0.16)" stroke-width="1.5"/>
+                </pattern>
+                <clipPath id="splitClipOpt">
+                  <rect id="splitClipRect" x="360" y="0" width="360" height="440"/>
+                </clipPath>
+
+                <!-- Náročný průmyslový tvar dílu (174×136): zakřivený obrys, V-nástřih, boční vybrání, vnitřní ventilační výřez, štěrbina, 3 montážní otvory -->
+                <g id="complexPartShape">
+                  <path d="M 14 0 L 42 0 L 47 7 L 52 0 L 84 0 Q 98 0 98 14 L 98 52 C 98 63 108 72 120 72 L 160 72 Q 174 72 174 86 L 174 118 Q 174 136 156 136 L 118 136 C 106 136 102 126 90 126 L 44 126 C 32 126 28 136 16 136 L 12 136 Q 0 136 0 124 L 0 92 A 10 10 0 0 0 0 70 L 0 14 Q 0 0 14 0 Z"/>
+                  <path fill="#090C11" d="M 24 26 L 64 26 A 14 14 0 0 1 78 40 L 78 50 A 14 14 0 0 1 64 64 L 24 64 A 12 12 0 0 1 12 52 L 12 38 A 12 12 0 0 1 24 26 Z"/>
+                  <rect fill="#090C11" x="114" y="88" width="42" height="14" rx="7"/>
+                  <circle fill="#090C11" cx="22" cy="108" r="6"/>
+                  <circle fill="#090C11" cx="84" cy="106" r="6"/>
+                  <circle fill="#090C11" cx="154" cy="116" r="5"/>
+                </g>
+              </defs>
+
+              <rect x="60" y="45" width="600" height="320" fill="#0D1017" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+              <line x1="60" y1="26" x2="660" y2="26" stroke="#38BDF8" stroke-width="1"/>
+              <line x1="60" y1="20" x2="60" y2="34" stroke="#38BDF8" stroke-width="1"/>
+              <line x1="660" y1="20" x2="660" y2="34" stroke="#38BDF8" stroke-width="1"/>
+              <rect x="308" y="16" width="104" height="18" fill="#07090D"/>
+              <text x="360" y="29" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-size="11">2000 mm (ROLE)</text>
+
+              <line x1="34" y1="45" x2="34" y2="365" stroke="#38BDF8" stroke-width="1"/>
+              <line x1="28" y1="45" x2="40" y2="45" stroke="#38BDF8" stroke-width="1"/>
+              <line x1="28" y1="365" x2="40" y2="365" stroke="#38BDF8" stroke-width="1"/>
+              <text x="24" y="205" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono" font-size="11" transform="rotate(-90 24 205)">1600 mm</text>
+
+              <!-- BĚŽNÝ VÝSEK: 6 složitých dílů bez zámkového skládání -->
+              <g id="layerStd">
+                <rect x="60" y="45" width="600" height="320" fill="url(#wasteHatchRed)"/>
+                <g fill="#1E2430" stroke="#EF4444" stroke-width="1.6">
+                  <use href="#complexPartShape" transform="translate(74, 57)"/>
+                  <use href="#complexPartShape" transform="translate(272, 57)"/>
+                  <use href="#complexPartShape" transform="translate(470, 57)"/>
+                  <use href="#complexPartShape" transform="translate(74, 217)"/>
+                  <use href="#complexPartShape" transform="translate(272, 217)"/>
+                  <use href="#complexPartShape" transform="translate(470, 217)"/>
+                </g>
+                <g fill="#FCA5A5" font-family="JetBrains Mono" font-size="10.5" font-weight="700">
+                  <text x="122" y="142" text-anchor="middle">#01</text><text x="320" y="142" text-anchor="middle">#02</text><text x="518" y="142" text-anchor="middle">#03</text>
+                  <text x="122" y="302" text-anchor="middle">#04</text><text x="320" y="302" text-anchor="middle">#05</text><text x="518" y="302" text-anchor="middle">#06</text>
+                </g>
+                <rect x="72" y="376" width="245" height="24" rx="4" fill="rgba(239,68,68,0.16)" stroke="rgba(239,68,68,0.45)"/>
+                <text x="194" y="392" text-anchor="middle" fill="#FCA5A5" font-family="JetBrains Mono" font-size="10.5">BĚŽNÝ: 73 % • 6 ks • MŮSTEK 28 mm</text>
+              </g>
+
+              <!-- CIBBAC TRUE-SHAPE NESTING: 8 zaklesnutých náročných dílů (0° / 180°) -->
+              <g id="layerOpt" clip-path="url(#splitClipOpt)">
+                <rect x="60" y="45" width="600" height="320" fill="#0B1214"/>
+                <rect x="60" y="45" width="600" height="320" fill="url(#wasteHatchGreen)"/>
+                <g id="optPartsGroup" fill="#132220" stroke="#10B981" stroke-width="1.6">
+                  <use class="cut-part" href="#complexPartShape" transform="translate(70, 55)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(176, 55) rotate(180 87 68)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(362, 55)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(468, 55) rotate(180 87 68)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(70, 211)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(176, 211) rotate(180 87 68)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(362, 211)"/>
+                  <use class="cut-part" href="#complexPartShape" transform="translate(468, 211) rotate(180 87 68)"/>
+                </g>
+                <g fill="#6EE7B7" font-family="JetBrains Mono" font-size="10.5" font-weight="700">
+                  <text x="118" y="140" text-anchor="middle">#01</text><text x="302" y="108" text-anchor="middle">#02</text><text x="410" y="140" text-anchor="middle">#03</text><text x="594" y="108" text-anchor="middle">#04</text>
+                  <text x="118" y="296" text-anchor="middle">#05</text><text x="302" y="264" text-anchor="middle">#06</text><text x="410" y="296" text-anchor="middle">#07</text><text x="594" y="264" text-anchor="middle">#08</text>
+                </g>
+                <rect x="345" y="376" width="315" height="24" rx="4" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.5)"/>
+                <text x="502" y="392" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="10.5">CIBBAC: 89 % • 8 ks (+33 %) • MŮSTEK 4 mm</text>
+              </g>
+
+              <g id="splitDivider">
+                <line x1="360" y1="40" x2="360" y2="370" stroke="#FF5500" stroke-width="2.5"/>
+                <circle cx="360" cy="205" r="12" fill="#FF5500"/>
+                <text x="360" y="209" text-anchor="middle" fill="#090A0D" font-family="JetBrains Mono" font-size="11" font-weight="800">↔</text>
+              </g>
+              <text x="660" y="424" text-anchor="end" fill="#8E9BAE" font-family="JetBrains Mono" font-size="10">SMĚR OSNOVY: 0° / 180° • ZÁMEK VLÁKEN AKTIVNÍ</text>
+            </svg>
+          </div>
+
+          <div id="splitSliderWrap" class="mt-3 flex items-center gap-3">
+            <span class="font-mono text-[11px] text-red-400 shrink-0">BĚŽNÝ</span>
+            <input type="range" id="nestingSplitRange" min="8" max="92" value="50" class="cad-range flex-1" aria-label="Posuvník porovnání výseku" oninput="updateSplitPosition(this.value)">
+            <span class="font-mono text-[11px] text-emeraldCad shrink-0">CIBBAC OPT</span>
+          </div>
+        </div>
+
+        <div class="xl:col-span-5 bento-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-signal font-bold">ROI_CALCULATOR.v2</span>
+            <span class="font-mono text-[10px] text-emeraldCad">ŽIVÝ VÝPOČET</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="applyCalcPreset('kevlar')" class="px-2.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-medium text-ink transition text-left">🛡️ Balistický Kevlar</button>
+            <button type="button" onclick="applyCalcPreset('pur')" class="px-2.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-medium text-ink transition text-left">🚗 Automotive PUR</button>
+            <button type="button" onclick="applyCalcPreset('filc')" class="px-2.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-medium text-ink transition text-left">🏭 Technický filc</button>
+            <button type="button" onclick="applyCalcPreset('pryz')" class="px-2.5 py-2 rounded-lg bg-panel2 border border-white/10 hover:border-signal text-xs font-medium text-ink transition text-left">⚙️ Pryž / Kompozit</button>
+          </div>
+
+          <div class="space-y-3 pt-1">
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-muted">Měsíční spotřeba materiálu</span><span class="font-mono font-bold text-ink"><span id="valArea">1 200</span> m²</span></div>
+              <input type="range" id="calcArea" min="100" max="10000" step="50" value="1200" class="cad-range" oninput="recalcROI()">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-muted">Cena suroviny</span><span class="font-mono font-bold text-ink"><span id="valPrice">420</span> Kč / m²</span></div>
+              <input type="range" id="calcPrice" min="60" max="2400" step="20" value="420" class="cad-range" oninput="recalcROI()">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-muted">Současný odpad (běžný výsek)</span><span class="font-mono font-bold text-red-400"><span id="valWaste">28</span> %</span></div>
+              <input type="range" id="calcWaste" min="22" max="34" step="1" value="28" class="cad-range" oninput="recalcROI()">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1"><span class="text-muted">Cílová úspora prořezu CIBBAC</span><span class="font-mono font-bold text-emeraldCad"><span id="valSavePct">14</span> %</span></div>
+              <input type="range" id="calcSavePct" min="10" max="18" step="1" value="14" class="cad-range" oninput="recalcROI()">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2" aria-live="polite">
+            <div class="bento-card hover-ch04 p-3.5 bg-panel2"><div class="font-mono text-[10px] text-muted">MĚSÍČNÍ ÚSPORA</div><div id="outMonthly" class="text-xl font-extrabold text-emeraldCad mt-1">70 560 Kč</div></div>
+            <div class="bento-card hover-ch04 p-3.5 bg-panel2"><div class="font-mono text-[10px] text-muted">ROČNÍ ÚSPORA</div><div id="outYearly" class="text-xl font-extrabold text-signal mt-1">846 720 Kč</div></div>
+            <div class="bento-card hover-ch04 p-3.5 bg-panel2"><div class="font-mono text-[10px] text-muted">UŠETŘENÝ MATERIÁL</div><div id="outSavedM2" class="text-base font-bold text-cyanCad mt-1">2 016 m² / rok</div></div>
+            <div class="bento-card hover-ch04 p-3.5 bg-panel2"><div class="font-mono text-[10px] text-muted">MÉNĚ ODPADU</div><div id="outSavedKg" class="text-base font-bold text-ink mt-1">~1 210 kg / rok</div></div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button type="button" onclick="transferCalcToInquiry()" class="btn-signal flex-1 py-2.5 px-4 rounded-xl text-xs">Přenést výpočet do poptávky ↓</button>
+            <button type="button" onclick="copyRoiReport()" class="flex-1 py-2.5 px-4 rounded-xl bg-panel2 border border-white/15 hover:border-cyanCad text-xs font-semibold text-ink transition">Kopírovat technický report</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KAPITOLA 06 — OBORY (REÁLNÉ FOTOGRAFIE + VIDEO MODAL) & MODELY (#obory)
+         Hover CH_06: Skleněný hranolový odlesk (Prism Sheen) & sevření rohů
+         ====================================================================== -->
+    <section id="obory" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+      <div class="mb-8">
+        <div class="font-mono text-xs text-signal uppercase tracking-wider mb-1">// CH_06 • OBORY & OBCHODNÍ MODELY</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink" data-i18n="sec6_h2">Kde naše díly pracují & Jak spolupracujeme</h2>
+      </div>
+
+      <!-- 4 Oborové karty s reálnými fotografiemi a kliknutím na Video Modal -->
+      <div id="sectorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6"></div>
+
+      <!-- 2 Obchodní modely -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bento-card hover-ch06 p-6">
+          <span class="reticle tl"></span><span class="reticle tr"></span><span class="reticle bl"></span><span class="reticle br"></span>
+          <div class="font-mono text-xs text-cyanCad mb-1">MODEL A // ZUŠLECHŤOVACÍ STYK</div>
+          <h3 class="text-xl font-bold text-ink mb-2">Práce ve mzdě (z vašeho materiálu)</h3>
+          <p class="text-sm text-muted leading-relaxed">Zpracujeme vámi dodané role či desky s přesnou podrozvahovou evidencí (účty 751/799), vyúčtováním výtěžnosti a maximální úsporou vaší suroviny.</p>
+        </div>
+        <div class="bento-card hover-ch06 p-6">
+          <span class="reticle tl"></span><span class="reticle tr"></span><span class="reticle bl"></span><span class="reticle br"></span>
+          <div class="font-mono text-xs text-emeraldCad mb-1">MODEL B // KOMPLETNÍ SUBDODÁVKA</div>
+          <h3 class="text-xl font-bold text-ink mb-2">Dodávky na klíč (včetně suroviny)</h3>
+          <p class="text-sm text-muted leading-relaxed">Zajistíme nákup certifikované suroviny (sklad FIFO), optimalizované dělení, lepení/VF svařování i expedici hotového dílu pod jednou fakturou.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KAPITOLA 07 — SOCIÁLNÍ SÍTĚ, B2B KOMUNITA & FAQ (#komunita)
+         Hover CH_07: Šířící se signální rádiová vlna & magnetické pootočení
+         ====================================================================== -->
+    <section id="komunita" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-24 scroll-mt-24">
+      <div class="mb-8">
+        <div class="font-mono text-xs text-signal uppercase tracking-wider mb-1">// CH_07 • B2B KOMUNITA & FAQ</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink" data-i18n="sec7_h2">Sledujte výrobu & Časté dotazy nákupčích</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="bento-card hover-ch07 p-4 flex items-center gap-4">
+          <span class="signal-ripple"></span>
+          <div class="social-ico w-11 h-11 rounded-xl bg-panel2 border border-white/10 flex items-center justify-center text-cyanCad shrink-0 font-mono font-bold">in</div>
+          <div><div class="font-bold text-ink text-sm">LinkedIn</div><div class="text-xs text-muted">Petr Měkuta & CIBBAC</div></div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=jMIrzWI4bdM" target="_blank" rel="noopener noreferrer" class="bento-card hover-ch07 p-4 flex items-center gap-4">
+          <span class="signal-ripple"></span>
+          <div class="social-ico w-11 h-11 rounded-xl bg-panel2 border border-white/10 flex items-center justify-center text-red-400 shrink-0 font-mono font-bold">▶</div>
+          <div><div class="font-bold text-ink text-sm">YouTube</div><div class="text-xs text-muted">Ukázky strojů v chodu</div></div>
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="bento-card hover-ch07 p-4 flex items-center gap-4">
+          <span class="signal-ripple"></span>
+          <div class="social-ico w-11 h-11 rounded-xl bg-panel2 border border-white/10 flex items-center justify-center text-blue-400 shrink-0 font-mono font-bold">fb</div>
+          <div><div class="font-bold text-ink text-sm">Facebook</div><div class="text-xs text-muted">Novinky z Horní Cerekve</div></div>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="bento-card hover-ch07 p-4 flex items-center gap-4">
+          <span class="signal-ripple"></span>
+          <div class="social-ico w-11 h-11 rounded-xl bg-panel2 border border-white/10 flex items-center justify-center text-pink-400 shrink-0 font-mono font-bold">ig</div>
+          <div><div class="font-bold text-ink text-sm">Instagram</div><div class="text-xs text-muted">Detaily přesných řezů</div></div>
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        <details class="bento-card p-4 group">
+          <summary class="cursor-pointer font-semibold text-ink flex items-center justify-between gap-4 list-none">
+            <span>Jaká je minimální výrobní série?</span><span class="font-mono text-signal group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 pt-3 border-t border-white/10">Na CNC cutterech Gerber S91 a Bullmer ProCut 5000 řežeme bez investice do raznic již od 1 prototypového kusu. Pro velkosériový výsek na 150t mostových lisech jsou optimální série od stovek po statisíce kusů.</p>
+        </details>
+        <details class="bento-card p-4 group">
+          <summary class="cursor-pointer font-semibold text-ink flex items-center justify-between gap-4 list-none">
+            <span>Jaké podklady potřebujete pro výpočet úspory prořezu?</span><span class="font-mono text-signal group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 pt-3 border-t border-white/10">Ideálně výkres DXF/DWG v měřítku 1:1 a rozměr vstupní role či desky. Fyzický díl zdigitalizujeme na našem digitizéru GERBER (80 × 140 cm).</p>
+        </details>
+        <details class="bento-card p-4 group">
+          <summary class="cursor-pointer font-semibold text-ink flex items-center justify-between gap-4 list-none">
+            <span>Jak je zajištěna ochrana důvěrných výkresů (NDA)?</span><span class="font-mono text-signal group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-muted mt-3 pt-3 border-t border-white/10">Pracujeme pro obranný i automotive sektor v režimu ISO 9001. Před zasláním dat standardně podepisujeme oboustrannou smlouvu o mlčenlivosti (NDA).</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         KAPITOLA 08 — KONTAKT, POPTÁVKA DXF & FUNKČNÍ LEAFLET MAPA (#kontakt, #mapa)
+         Hover CH_08: Posuvný měřicí kalibr & rozsvícení majáku kontaktu
+         ====================================================================== -->
+    <section id="kontakt" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 mb-16 scroll-mt-24">
+      <div class="mb-8">
+        <div class="font-mono text-xs text-signal uppercase tracking-wider mb-1">// CH_08 • KONTAKT, POPTÁVKA & LOGISTICKÁ MAPA</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink" data-i18n="sec8_h2">Pošlete nám DXF výkres — do 48 hodin znáte úsporu</h2>
+      </div>
+
+      <!-- PLNĚ FUNKČNÍ INTERAKTIVNÍ GEOGRAFICKÁ MAPA LOGISTIKY (Leaflet.js + Esri ArcGIS Online) -->
+      <div id="mapa" class="bento-card p-4 sm:p-5 mb-8 scroll-mt-24">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <div class="font-mono text-xs text-signal font-bold">INTERACTIVE_LOGISTICS_MAP // HORNÍ CEREKEV [49.3198, 15.3242]</div>
+            <p class="text-xs text-muted mt-0.5">Klikněte na uzel nebo tlačítko pro přelet kamery a vykreslení trasy (okruhy 50 / 150 / 350 km).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+            <button type="button" onclick="setMapLayer('dark')" data-map-layer="dark" class="px-2.5 py-1.5 rounded-lg bg-signal text-obsidian font-bold transition">Tmavá CAD</button>
+            <button type="button" onclick="setMapLayer('street')" data-map-layer="street" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 text-muted hover:text-ink transition">Silniční (D1)</button>
+            <button type="button" onclick="setMapLayer('sat')" data-map-layer="sat" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 text-muted hover:text-ink transition">Satelit</button>
+            <button type="button" onclick="resetLogisticsMap()" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-cyanCad/40 text-cyanCad hover:bg-cyanCad/10 transition">↺ Resetovat pohled</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" onclick="flyToHub('d1')" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 hover:border-emeraldCad font-mono text-[11px] text-ink transition">● D1 Humpolec (25 min)</button>
+          <button type="button" onclick="flyToHub('jihlava')" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 hover:border-emeraldCad font-mono text-[11px] text-ink transition">● Jihlava (28 min)</button>
+          <button type="button" onclick="flyToHub('praha')" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 hover:border-cyanCad font-mono text-[11px] text-ink transition">● Praha (1 h 25 min)</button>
+          <button type="button" onclick="flyToHub('brno')" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 hover:border-cyanCad font-mono text-[11px] text-ink transition">● Brno (1 h 15 min)</button>
+          <button type="button" onclick="flyToHub('cb')" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 hover:border-cyanCad font-mono text-[11px] text-ink transition">● Č. Budějovice (1 h 05 min)</button>
+          <button type="button" onclick="flyToHub('dach')" class="px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 hover:border-signal font-mono text-[11px] text-ink transition">● Vídeň / Linz DACH (2 h 15 min)</button>
+        </div>
+
+        <div id="logisticsMap" class="w-full h-[380px] sm:h-[430px] rounded-xl overflow-hidden border border-white/15 z-10"></div>
+
+        <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-xs bg-panel2 rounded-xl p-3 border border-white/10">
+          <div><span class="text-muted">AKTIVNÍ TRASA:</span> <span id="mapTelRoute" class="text-ink font-bold">Horní Cerekev → Celá ČR & DACH</span></div>
+          <div><span class="text-muted">VZDÁLENOST:</span> <span id="mapTelDist" class="text-cyanCad font-bold">Okruhy 50 / 150 / 350 km</span></div>
+          <div><span class="text-muted">DOBA DOJEZDU:</span> <span id="mapTelTime" class="text-emeraldCad font-bold">Exit 90 D1 do 25 min</span></div>
+        </div>
+      </div>
+
+      <!-- Kontakty + Poptávkový formulář -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bento-card hover-ch08 p-4 pl-5">
+            <div class="flex items-center justify-between mb-1">
+              <div class="font-bold text-ink">Petr Měkuta</div>
+              <span class="contact-beacon w-2.5 h-2.5 rounded-full bg-emeraldCad"></span>
+            </div>
+            <div class="font-mono text-[11px] text-signal mb-2">JEDNATEL & OBCHOD</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="tel:+420724162230" class="px-2.5 py-1.5 rounded bg-panel2 border border-white/10 hover:border-signal text-ink">+420 724 162 230</a>
+              <a href="mailto:mekuta.petr@cibbac.cz" class="px-2.5 py-1.5 rounded bg-panel2 border border-white/10 hover:border-signal text-cyanCad">mekuta.petr@cibbac.cz</a>
+              <button type="button" onclick="copyTextWithToast('mekuta.petr@cibbac.cz', 'E-mail zkopírován')" class="px-2 py-1.5 rounded bg-white/5 hover:bg-white/10 text-muted">⎘</button>
+            </div>
+          </div>
+
+          <div class="bento-card hover-ch08 p-4 pl-5">
+            <div class="flex items-center justify-between mb-1">
+              <div class="font-bold text-ink">Lukáš Palán</div>
+              <span class="contact-beacon w-2.5 h-2.5 rounded-full bg-emeraldCad"></span>
+            </div>
+            <div class="font-mono text-[11px] text-cyanCad mb-2">TECHNOLOG & KVALITA ISO 9001</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="tel:+420728889007" class="px-2.5 py-1.5 rounded bg-panel2 border border-white/10 hover:border-signal text-ink">+420 728 889 007</a>
+              <a href="mailto:palan.lukas@cibbac.cz" class="px-2.5 py-1.5 rounded bg-panel2 border border-white/10 hover:border-signal text-cyanCad">palan.lukas@cibbac.cz</a>
+              <button type="button" onclick="copyTextWithToast('palan.lukas@cibbac.cz', 'E-mail zkopírován')" class="px-2 py-1.5 rounded bg-white/5 hover:bg-white/10 text-muted">⎘</button>
+            </div>
+          </div>
+
+          <div class="bento-card hover-ch08 p-4 pl-5">
+            <div class="flex items-center justify-between mb-1">
+              <div class="font-bold text-ink">Helena Kratochvílová</div>
+              <span class="contact-beacon w-2.5 h-2.5 rounded-full bg-emeraldCad"></span>
+            </div>
+            <div class="font-mono text-[11px] text-muted mb-2">ÚČTÁRNA & FAKTURACE</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <a href="tel:+420731560566" class="px-2.5 py-1.5 rounded bg-panel2 border border-white/10 hover:border-signal text-ink">+420 731 560 566</a>
+              <a href="mailto:fakturace@cibbac.cz" class="px-2.5 py-1.5 rounded bg-panel2 border border-white/10 hover:border-signal text-cyanCad">fakturace@cibbac.cz</a>
+              <button type="button" onclick="copyTextWithToast('fakturace@cibbac.cz', 'E-mail zkopírován')" class="px-2 py-1.5 rounded bg-white/5 hover:bg-white/10 text-muted">⎘</button>
+            </div>
+          </div>
+
+          <div class="bento-card p-4 font-mono text-xs text-muted space-y-1">
+            <div class="text-ink font-bold">CIBBAC s.r.o. (tradice PMP od r. 1990)</div>
+            <div>Kamenný Vrch 312, 394 03 Horní Cerekev</div>
+            <div>IČO: <span class="text-ink">28123506</span> • DIČ: <span class="text-ink">CZ28123506</span></div>
+            <div>Navazuje na PMP (IČO: 45034737) • ISO 9001</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bento-card p-5 sm:p-6">
+          <form id="b2bInquiryForm" onsubmit="submitB2BInquiry(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inqName" class="block font-mono text-[11px] text-muted mb-1">JMÉNO A FIRMA *</label>
+                <input id="inqName" required type="text" placeholder="Jan Novák — Automotive CZ s.r.o." class="w-full px-3.5 py-2.5 rounded-xl bg-panel2 border border-white/15 focus:border-signal text-sm text-ink outline-none">
+              </div>
+              <div>
+                <label for="inqContact" class="block font-mono text-[11px] text-muted mb-1">FIREMNÍ E-MAIL / TELEFON *</label>
+                <input id="inqContact" required type="text" placeholder="novak@firma.cz / +420 ..." class="w-full px-3.5 py-2.5 rounded-xl bg-panel2 border border-white/15 focus:border-signal text-sm text-ink outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label for="inqModel" class="block font-mono text-[11px] text-muted mb-1">TYP SPOLUPRÁCE</label>
+              <select id="inqModel" class="w-full px-3.5 py-2.5 rounded-xl bg-panel2 border border-white/15 focus:border-signal text-sm text-ink outline-none">
+                <option value="Práce ve mzdě (vlastní materiál)">Práce ve mzdě (zpracování vašeho materiálu)</option>
+                <option value="Dodávka na klíč (včetně suroviny)">Dodávka na klíč (včetně nákupu suroviny)</option>
+                <option value="Technologická konzultace R&D">Technologická konzultace R&D & úspora prořezu</option>
+              </select>
+            </div>
+
+            <div id="dxfDropZone" class="rounded-xl border-2 border-dashed border-white/20 hover:border-signal bg-panel2/60 p-4 text-center transition cursor-pointer" onclick="document.getElementById('dxfFileInput').click()">
+              <input id="dxfFileInput" type="file" accept=".dxf,.dwg,.pdf,.step,.stp" class="hidden" onchange="handleDxfFile(this.files[0])">
+              <div class="font-mono text-xs text-cyanCad font-semibold">⬆ PŘETÁHNĚTE VÝKRES (DXF / DWG / PDF / STEP)</div>
+              <div id="dxfFileStatus" class="text-xs text-muted mt-1">Nebo klikněte pro výběr souboru • Data jsou chráněna režimem NDA</div>
+            </div>
+
+            <div>
+              <label for="inqNote" class="block font-mono text-[11px] text-muted mb-1">POPIS MATERIÁLU, SÉRIE A PŘENESENÉ PARAMETRY</label>
+              <textarea id="inqNote" rows="4" placeholder="Např. PUR pěna 20 mm + lepení MELER B4, série 5 000 ks/měsíc..." class="w-full px-3.5 py-2.5 rounded-xl bg-panel2 border border-white/15 focus:border-signal text-sm text-ink outline-none"></textarea>
+            </div>
+
+            <div class="space-y-2 text-xs text-muted">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input id="inqNda" type="checkbox" class="mt-0.5 accent-signal">
+                <span>Vyžaduji oboustrannou smlouvu o mlčenlivosti (<strong class="text-ink">NDA</strong>) před zasláním výkresové dokumentace.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input id="inqGdpr" type="checkbox" required class="mt-0.5 accent-signal">
+                <span>Souhlasím se zpracováním údajů pro vyřízení B2B poptávky dle <button type="button" onclick="openGdprModal()" class="text-cyanCad underline">Zásad GDPR (čl. 13)</button>.*</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-signal w-full py-3.5 rounded-xl text-sm">Odeslat poptávku ke kalkulaci do 48 h →</button>
+          </form>
+
+          <div id="inquirySuccessBox" class="hidden mt-4 p-4 rounded-xl bg-emeraldCad/10 border border-emeraldCad/40 space-y-2" aria-live="polite">
+            <div class="font-mono text-xs text-emeraldCad font-bold">✓ POPTÁVKA PŘIPRAVENA • REF: <span id="inqRefCode"></span></div>
+            <p class="text-xs text-ink">Vaše technické zadání bylo zaevidováno. Kliknutím níže otevřete předvyplněný e-mail pro technologa:</p>
+            <a id="inqMailtoLink" href="#" class="btn-signal inline-block px-4 py-2 rounded-lg text-xs">Otevřít předvyplněný e-mail (palan.lukas@cibbac.cz) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#07080B]/90 backdrop-blur-md py-8">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div>© 2026 <strong class="text-ink">CIBBAC s.r.o.</strong> (IČO: 28123506, DIČ: CZ28123506) • Kamenný Vrch 312, 394 03 Horní Cerekev • Tradice PMP od r. 1990.</div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openGdprModal()" class="hover:text-ink underline">GDPR čl. 13</button>
+        <button type="button" onclick="showCookieBar()" class="hover:text-ink underline">Nastavení cookies</button>
+        <span class="font-mono text-signal">WEB 02</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       UNIVERZÁLNÍ PODROBNÝ VIDEO & TECHNICKÝ MODAL (STROJE, OBORY, HERO)
+       ======================================================================== -->
+  <div id="detailVideoModal" class="hidden fixed inset-0 z-[95] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dvmTitle">
+    <div class="bento-card max-w-3xl w-full p-4 sm:p-6 border-signal/55 my-auto">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <span id="dvmCode" class="font-mono text-xs text-signal font-bold">TECH_DETAIL</span>
+        <button type="button" onclick="closeDetailModal()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-xs text-ink">✕ Zavřít (ESC)</button>
+      </div>
+
+      <div class="relative rounded-xl overflow-hidden bg-[#06070A] border border-white/15 aspect-video mb-3">
+        <div id="dvmPosterWrap" class="absolute inset-0">
+          <img id="dvmPosterImg" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='360'%3E%3Crect%20width='640'%20height='360'%20fill='%23111318'/%3E%3C/svg%3E" alt="Náhled technologie CIBBAC" class="w-full h-full object-cover" onerror="handleImgFallback(this, 'CIBBAC Technologie')">
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/35 to-obsidian/30 flex flex-col items-center justify-center p-4 text-center">
+            <button type="button" onclick="playModalYouTube()" class="btn-signal px-5 py-3 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shadow-2xl">
+              <span>▶ Přehrát video technologie (YouTube)</span>
+            </button>
+            <span class="font-mono text-[10px] text-ink/80 mt-2 bg-obsidian/70 px-2.5 py-0.5 rounded">youtube-nocookie.com • GDPR 2-Click</span>
+          </div>
+        </div>
+        <div id="dvmIframeWrap" class="hidden absolute inset-0"></div>
+        <div id="dvmCadWrap" class="hidden absolute inset-0 bg-[#07090D]">
+          <canvas id="dvmCadCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute top-3 left-3 font-mono text-[10px] bg-obsidian/85 border border-emeraldCad/40 text-emeraldCad px-2.5 py-1 rounded">60FPS CAD SIMULACE (OFFLINE ZÁLOHA)</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10 text-xs">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="dvmToggleCadBtn" onclick="toggleModalCadFallback()" class="px-3 py-1.5 rounded-lg bg-panel2 border border-cyanCad/40 text-cyanCad hover:bg-cyanCad/10 font-mono text-[11px] transition">
+            ⊞ 60fps CAD simulace (offline záloha)
+          </button>
+        </div>
+        <a id="dvmYtDirect" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-signal hover:underline font-semibold">
+          Otevřít na YouTube ↗
+        </a>
+      </div>
+
+      <h3 id="dvmTitle" class="text-xl font-extrabold text-ink mb-2"></h3>
+      <p id="dvmDesc" class="text-sm text-muted leading-relaxed mb-3"></p>
+      <div id="dvmSpecs" class="flex flex-wrap gap-2 mb-3"></div>
+      <div class="p-3 rounded-xl bg-emeraldCad/10 border border-emeraldCad/30 text-xs text-ink mb-5">
+        <span class="font-mono text-emeraldCad font-bold">PŘÍNOS Z PRAXE: </span><span id="dvmBenefit"></span>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-2">
+        <button type="button" onclick="closeDetailModal()" class="px-4 py-2.5 rounded-xl bg-panel2 border border-white/10 text-xs text-muted hover:text-ink">Zavřít</button>
+        <button type="button" onclick="inquireFromDetailModal()" class="btn-signal px-5 py-2.5 rounded-xl text-xs">Poptat tuto technologii →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (⌘K) -->
+  <div id="cmdPalette" class="hidden fixed inset-0 z-[96] bg-black/75 backdrop-blur-sm flex items-start justify-center pt-24 p-4" role="dialog" aria-modal="true" aria-label="Rychlé vyhledávání">
+    <div class="bento-card max-w-xl w-full overflow-hidden border-cyanCad/40">
+      <div class="flex items-center gap-3 p-3.5 border-b border-white/10">
+        <span class="font-mono text-xs text-signal">⌘K</span>
+        <input id="cmdInput" type="text" placeholder="Hledat stroj, obor, mapu nebo kalkulačku..." class="flex-1 bg-transparent text-sm text-ink outline-none" oninput="renderCmdResults(this.value)">
+        <button type="button" onclick="closeCmdPalette()" class="font-mono text-xs text-muted hover:text-ink">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- GDPR Modal -->
+  <div id="gdprModal" class="hidden fixed inset-0 z-[96] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bento-card max-w-lg w-full p-6 space-y-3 text-xs text-muted leading-relaxed">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-ink">Zásady ochrany osobních údajů (čl. 13 GDPR)</h3>
+        <button type="button" onclick="closeGdprModal()" class="px-2 py-1 rounded bg-white/10 text-ink">✕</button>
+      </div>
+      <p><strong class="text-ink">Správce:</strong> CIBBAC s.r.o., IČO: 28123506, Kamenný Vrch 312, 394 03 Horní Cerekev.</p>
+      <p><strong class="text-ink">Účel:</strong> Vyřízení B2B poptávky a technické kalkulace dle čl. 6 odst. 1 písm. b) GDPR. Výkresy podléhají přísnému NDA režimu.</p>
+      <div class="pt-2 text-right"><button type="button" onclick="closeGdprModal()" class="btn-signal px-4 py-2 rounded-lg text-xs">Rozumím</button></div>
+    </div>
+  </div>
+
+  <!-- Cookie lišta -->
+  <div id="cookieBar" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-[70] bento-card p-4 border-white/20 shadow-2xl">
+    <div class="font-mono text-[11px] text-cyanCad mb-1">COOKIES & SOUKROMÍ (§ 89 odst. 3 ZEK)</div>
+    <p class="text-xs text-muted mb-3">Používáme pouze technicky nezbytné cookies. Videa YouTube se načítají až po vašem aktivním kliknutí (2-Click).</p>
+    <div class="flex gap-2">
+      <button type="button" onclick="acceptCookies('all')" class="btn-signal px-3.5 py-1.5 rounded-lg text-xs">Přijmout vše</button>
+      <button type="button" onclick="acceptCookies('essential')" class="px-3.5 py-1.5 rounded-lg bg-panel2 border border-white/15 text-xs text-ink">Jen nezbytné</button>
+    </div>
+  </div>
+
+  <!-- Toast notifikace -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-xl bg-emeraldCad text-obsidian font-mono text-xs font-bold shadow-xl" role="status" aria-live="polite"></div>
+
+  <!-- Leaflet.js 1.9.4 JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    /* ==========================================================================
+       1. DYNAMICKÉ MOŘSKÉ VLNY NA POZADÍ (HTML5 CANVAS)
+       ========================================================================== */
+    let waveMouseX = 0.5, waveMouseY = 0.5, waveScroll = 0, waveTime = 0;
+    window.addEventListener('mousemove', (e) => {
+      waveMouseX = e.clientX / Math.max(1, window.innerWidth);
+      waveMouseY = e.clientY / Math.max(1, window.innerHeight);
+      // HUD souřadnice v liště
+      const hud = document.getElementById('hudCoords');
+      if (hud) hud.innerHTML = `<span>X:${String(Math.round(e.clientX)).padStart(4, '0')}</span><span class="text-white/25">|</span><span>Y:${String(Math.round(e.clientY + window.scrollY)).padStart(4, '0')}</span>`;
+      drawRulers(e.clientX, e.clientY);
+    });
+    window.addEventListener('scroll', () => { waveScroll = window.scrollY * 0.0012; }, { passive: true });
+
+    // Kurzorový spotlight pro CH_01
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('[data-spotlight]').forEach(el => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    function initOceanWaves() {
+      const c = document.getElementById('oceanWavesCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      function resize() { c.width = window.innerWidth; c.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const layers = [
+        { amp: 26, freq: 0.0022, speed: 0.006, yBase: 0.28, color: 'rgba(56, 189, 248, 0.14)', glow: 'rgba(56, 189, 248, 0.04)' },
+        { amp: 34, freq: 0.0018, speed: -0.0045, yBase: 0.52, color: 'rgba(255, 85, 0, 0.16)', glow: 'rgba(255, 85, 0, 0.035)' },
+        { amp: 22, freq: 0.0027, speed: 0.005, yBase: 0.74, color: 'rgba(16, 185, 129, 0.13)', glow: 'rgba(11, 31, 38, 0.15)' },
+        { amp: 18, freq: 0.0031, speed: -0.0035, yBase: 0.88, color: 'rgba(255, 85, 0, 0.12)', glow: 'rgba(13, 24, 38, 0.18)' }
+      ];
+
+      function draw() {
+        const w = c.width, h = c.height;
+        ctx.clearRect(0, 0, w, h);
+        waveTime += 1;
+
+        layers.forEach((l, idx) => {
+          const phase = waveTime * l.speed + waveScroll * (idx + 1) * 1.4 + (waveMouseX - 0.5) * 1.2;
+          const yOff = h * l.yBase + (waveMouseY - 0.5) * 24;
+
+          ctx.beginPath();
+          ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 18) {
+            const y = yOff
+              + Math.sin(x * l.freq + phase) * l.amp
+              + Math.cos(x * l.freq * 0.55 - phase * 0.7) * (l.amp * 0.45);
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(w, h);
+          ctx.closePath();
+          ctx.fillStyle = l.glow;
+          ctx.fill();
+
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 18) {
+            const y = yOff
+              + Math.sin(x * l.freq + phase) * l.amp
+              + Math.cos(x * l.freq * 0.55 - phase * 0.7) * (l.amp * 0.45);
+            x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = l.color;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        });
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* Živá CAD pravítka */
+    function drawRulers(mx, my) {
+      if (window.innerWidth < 900) return;
+      const topC = document.getElementById('rulerTopCanvas');
+      const leftC = document.getElementById('rulerLeftCanvas');
+      if (!topC || !leftC) return;
+
+      const tw = topC.clientWidth || window.innerWidth;
+      const th = topC.clientHeight || 26;
+      if (topC.width !== tw) { topC.width = tw; topC.height = th; }
+      const tctx = topC.getContext('2d');
+      tctx.clearRect(0, 0, tw, th);
+      tctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      tctx.fillStyle = '#8E9BAE';
+      tctx.font = '9px "JetBrains Mono", monospace';
+      for (let x = 0; x < tw; x += 10) {
+        const major = x % 100 === 0;
+        const mid = x % 50 === 0;
+        tctx.beginPath();
+        tctx.moveTo(x + 0.5, th);
+        tctx.lineTo(x + 0.5, major ? 6 : mid ? 13 : 19);
+        tctx.stroke();
+        if (major && x > 0) tctx.fillText(String(x), x + 3, 12);
+      }
+      if (typeof mx === 'number') {
+        const rx = mx - 26;
+        if (rx >= 0) {
+          tctx.fillStyle = '#FF5500';
+          tctx.fillRect(rx - 1, 0, 2, th);
+        }
+      }
+
+      const lw = leftC.clientWidth || 26;
+      const lh = leftC.clientHeight || window.innerHeight;
+      if (leftC.height !== lh) { leftC.width = lw; leftC.height = lh; }
+      const lctx = leftC.getContext('2d');
+      lctx.clearRect(0, 0, lw, lh);
+      lctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      lctx.fillStyle = '#8E9BAE';
+      lctx.font = '8px "JetBrains Mono", monospace';
+      for (let y = 0; y < lh; y += 10) {
+        const major = y % 100 === 0;
+        const mid = y % 50 === 0;
+        lctx.beginPath();
+        lctx.moveTo(lw, y + 0.5);
+        lctx.lineTo(major ? 6 : mid ? 13 : 19, y + 0.5);
+        lctx.stroke();
+        if (major && y > 0) {
+          lctx.save();
+          lctx.translate(10, y + 3);
+          lctx.rotate(-Math.PI / 2);
+          lctx.fillText(String(y), 0, 0);
+          lctx.restore();
+        }
+      }
+      if (typeof my === 'number') {
+        const ry = my - 90;
+        if (ry >= 0) {
+          lctx.fillStyle = '#FF5500';
+          lctx.fillRect(0, ry - 1, lw, 2);
+        }
+      }
+    }
+
+    /* ==========================================================================
+       2. OVĚŘENÁ DATA: 12 STROJŮ & 4 OBORY (REÁLNÉ FOTKY + YOUTUBE VIDEO ID)
+       ========================================================================== */
+    const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+    const machinesData = [
+      { id: 'sandt', cat: 'lisy', videoId: 'cfM4wfVIr18', name: 'Hydraulický mostový lis SANDT 150 t', specs: ['Stůl 160 × 200 cm', 'Tlak 150 tun', 'Velkosériový výsek'], desc: 'Vlajkový hydraulický mostový lis pro velkoformátové desky a role s extrémním vytěžením plochy.', benefit: 'Ideální pro velké série pěn, izolací a filců s úsporou 10–18 % suroviny.', tags: ['automotive', 'houby', 'filc'] },
+      { id: 'sa150', cat: 'lisy', videoId: 'Gud39t4JrY8', name: 'Hydraulický mostový lis SA 150', specs: ['Stůl 60 × 200 cm', 'Tlak 150 tun', 'Raznicové nože'], desc: 'Vysokotlaký sériový výsek pro silné vrstvy pěn, těsnicích pryží a průmyslových filců.', benefit: 'Spolehlivý čistý průsek i u houževnatých vícevrstvých materiálů.', tags: ['automotive', 'filc'] },
+      { id: 'kaew', cat: 'lisy', videoId: 'tfIfu8tK9bU', name: 'Hydraulický výsekový lis KAEW 50 t', specs: ['Stůl 50 × 180 cm', 'Tlak 50 tun', 'Rychlý takt'], desc: 'Agilní výsekový lis pro střední série, menší díly a rychlé přestavování raznic.', benefit: 'Nízké náklady na seřízení a vysoký hodinový výkon u menších tvarů.', tags: ['houby', 'filc'] },
+      { id: 'gerber', cat: 'cnc', videoId: 'jMIrzWI4bdM', name: 'CNC Cutter GERBER S91 — Vícevrstvý řez kevlaru', specs: ['Stůl 180 × 700 cm', 'Nálož do 5 cm', '0 Kč za raznice'], desc: 'Velkoformátový pevný vakuový stůl pro přesné vícevrstvé řezání balistického kevlaru a aramidů.', benefit: 'Chirurgicky čistá hrana bez třepení vláken a striktní dodržení směru osnovy 0°/180°.', tags: ['kevlar', 'automotive', 'filc'] },
+      { id: 'bullmer', cat: 'cnc', videoId: 'WTXcn7s-cGA', name: 'CNC Cutter BULLMER ProCut 5000 — Oscilační nůž', specs: ['Kontinuální pás 170 cm', 'Přesnost ±0.15 mm', 'Směr osnovy'], desc: 'Dopravníkový CNC cutter pro nekonečné role technických tkanin a koženek.', benefit: 'Plynulé kontinuální řezání dlouhých dílů přímo z role bez přerušení.', tags: ['kevlar', 'automotive', 'kozenka'] },
+      { id: 'vf40', cat: 'vf', videoId: 'ZtNl44KSF2M', name: 'VF svařovací lis 40 × 90 cm (3 t)', specs: ['Stůl 40 × 90 cm', 'Přítlak 3 tuny', '27.12 MHz'], desc: 'Vysokofrekvenční svařování PVC fólií, koženek a syntetických technických textilií.', benefit: 'Pevný, vodotěsný a vizuálně čistý svár bez nutnosti šití.', tags: ['kozenka', 'automotive'] },
+      { id: 'vf60', cat: 'vf', videoId: 'fl8Zopo2D5Q', name: 'VF svařovací lis 60 × 80 cm na podvozku', specs: ['Stůl 60 × 80 cm', 'Podvozkový stůl', 'Sériový takt'], desc: 'VF svařovací pracoviště s nakládacím stolem na podvozku pro plynulou sériovou kompletaci.', benefit: 'Paralelní zakládání dílů zvyšuje produktivitu sériové výroby.', tags: ['kozenka'] },
+      { id: 'meler', cat: 'lepeni', videoId: 'EjBoYS1uo_0', name: 'Průmyslová lepička MELER B4 (Hot-Melt)', specs: ['Bodová tryska', 'Celoplošný sprej', 'Pružný spoj'], desc: 'Průmyslové nanášení tavných lepidel s celoživotní pružností spoje pro sendvičové díly.', benefit: 'Spojení více vrstev (pěna + tkanina/abrazivo) ihned po výseku pod jednou střechou.', tags: ['automotive', 'houby', 'kozenka'] },
+      { id: 'freza', cat: 'freza', videoId: 'viicbQBDbY4', name: 'Dvouvřetenová fréza PUR pěn (15 000 ot/min)', specs: ['Až 15 000 ot/min', '2 upínací šablony', '3D profily'], desc: 'Vysokootáčkové tvarové frézování polyuretanových pěn pro mycí houby a technické výplně.', benefit: 'Hladký 3D profil bez vytrhávání struktury pěny ve vysokém sériovém taktu.', tags: ['houby', 'automotive'] },
+      { id: 'digitizer', cat: 'cad', videoId: 'cr_mvTrHl-I', name: 'Digitizér GERBER 80 × 140 cm', specs: ['Plocha 80 × 140 cm', 'Převod šablon', 'Výstup DXF'], desc: 'Přesná digitalizace fyzických dílů, papírových střihů a vzorků do digitálních CAD dat.', benefit: 'Nemáte výkres? Stačí poslat fyzický vzorek a převedeme ho do DXF.', tags: ['kevlar', 'automotive', 'houby', 'kozenka', 'filc'] },
+      { id: 'accumark', cat: 'cad', videoId: 'sGDSW74TE08', name: 'GERBER Technology — AccuMark Nesting', specs: ['True-Shape Nesting', 'Úspora 10–18 %', 'Zámek osnovy'], desc: 'Profesionální CAD/CAM software pro extrémní optimalizaci nářezových plánů.', benefit: 'Prokazatelně snižuje prořez drahých aramidů a pěn oproti běžným dílnám.', tags: ['kevlar', 'automotive', 'filc'] },
+      { id: 'autocad', cat: 'cad', videoId: 'upRkHSscL1w', name: 'AutoCAD 2D & DXF/CAM příprava', specs: ['DXF / DWG 1:1', 'PMP CutMaster', 'R&D úpravy'], desc: 'Příprava a čištění zákaznických výkresů, návrh technologických zjednodušení už ve fázi vývoje.', benefit: 'Odhalíme zbytečně drahé tvary a navrhneme efektivnější výrobní postup.', tags: ['kevlar', 'automotive', 'houby', 'kozenka', 'filc'] }
+    ];
+
+    const sectorsData = [
+      { id: 'sec_auto', code: 'SECTOR_01', videoId: '7QVNKk_Shhw', title: 'Automotive & doprava', specs: ['Akustické izolátory', 'PUR pěny & koženky', 'Lepení MELER B4'], desc: 'Akustické a tepelné izolátory, PUR pěny, koženky a vícevrstvé interiérové díly dodávané na klíč.', benefit: 'Úspora převozu a meziskladů díky kombinaci výseku, lepení a VF svařování.' },
+      { id: 'sec_def', code: 'SECTOR_02', videoId: '5DNCChWzfhs', title: 'Obrana & balistika', specs: ['Balistický kevlar', 'Aramidy 0°/180°', 'Nulové třepení'], desc: 'Balistický kevlar a aramidy pro policejní a vojenské ochranné vesty řezané na CNC cutterech.', benefit: 'Přesnost ±0.15 mm bez nákladů na raznice a přísný NDA režim.' },
+      { id: 'sec_clean', code: 'SECTOR_03', videoId: '-4iLMsQY2XI', title: 'Spotřební & úklidový průmysl', specs: ['Desky PUR pěn', '3D frézování 15k RPM', 'Mycí houby'], desc: 'Velkosériový výsek desek a vysokootáčkové 3D frézování PUR pěn pro výrobce mycích hub a abraziv.', benefit: 'Extrémní vytěžení bloků pěny na 150t lisech SANDT.' },
+      { id: 'sec_ind', code: 'SECTOR_04', videoId: 'phYvXVrjsKA', title: 'Průmysl & stavebnictví', specs: ['Technické filcy', 'Netkané textilie', 'Pryže & kompozity'], desc: 'Tkané i netkané textilie, technické filcy, bavlněné plátno, těsnicí pryže a technické kompozity.', benefit: 'Flexibilní výroba od prototypu na CNC po statisícové série na lisech.' }
+    ];
+
+    /* ==========================================================================
+       3. HERO MEDIA INSPECTOR (4 REÁLNÉ FOTOGRAFIE + KLIK NA VIDEO MODAL)
+       ========================================================================== */
+    const heroMediaList = [
+      { machineId: 'gerber', tag: 'GERBER S91 • STŮL 180×700 cm • NÁLOŽ 5 cm', title: 'CNC Cutter GERBER S91 — Vícevrstvý řez kevlaru', speed: '180 × 700 cm', force: 'Nálož 5 cm', tol: '±0.15 mm' },
+      { machineId: 'sandt', tag: 'SANDT 150 t • STŮL 160×200 cm • VÝSEK', title: 'Mostový hydraulický lis SANDT 150 tun', speed: '160 × 200 cm', force: '150 tun', tol: 'Úspora 18 %' },
+      { machineId: 'meler', tag: 'MELER B4 • HOT-MELT • SPREJ & TRYSKA', title: 'Průmyslová lepička MELER B4 — Sendvičové spoje', speed: 'Tryska / Sprej', force: 'Pružný spoj', tol: 'Kompletace' },
+      { machineId: 'freza', tag: 'FRÉZA PUR • 15 000 OT/MIN • 2 ŠABLONY', title: 'Dvouvřetenová fréza PUR pěn (3D profily)', speed: '15 000 ot/min', force: '2 vřetena', tol: '3D profil' }
+    ];
+    let activeHeroIdx = 0;
+
+    function setHeroMedia(idx) {
+      activeHeroIdx = idx;
+      const item = heroMediaList[idx];
+      const m = machinesData.find(x => x.id === item.machineId);
+      const img = document.getElementById('heroMediaImg');
+      if (img && m) {
+        img.dataset.fallbackDone = '0';
+        img.src = ytThumb(m.videoId);
+        img.alt = item.title;
+      }
+      document.getElementById('heroCanvasTag').textContent = item.tag;
+      document.getElementById('heroMediaTitle').textContent = item.title;
+      document.getElementById('heroTelSpeed').textContent = item.speed;
+      document.getElementById('heroTelForce').textContent = item.force;
+      document.getElementById('heroTelTol').textContent = item.tol;
+
+      document.querySelectorAll('[data-hero-mode]').forEach(btn => {
+        const active = Number(btn.getAttribute('data-hero-mode')) === idx;
+        btn.className = active
+          ? 'font-mono text-[11px] px-2 py-2 rounded-lg bg-signal text-obsidian font-bold transition'
+          : 'font-mono text-[11px] px-2 py-2 rounded-lg bg-panel2 text-muted hover:text-ink border border-white/10 transition';
+      });
+    }
+
+    function openHeroActiveDetail() {
+      const item = heroMediaList[activeHeroIdx];
+      openMachineDetail(item.machineId);
+    }
+
+    /* ==========================================================================
+       4. STROJNÍ PARK (12 KARET), R&D MATERIAL MATCHER & OBORY (4 KARTY)
+       ========================================================================== */
+    const matcherProfiles = {
+      kevlar: { chain: 'GERBER S91 + BULLMER ProCut 5000 + AccuMark Nesting', benefit: 'Chirurgicky čistý řez bez třepení aramidových vláken, zámek osnovy 0°/180° a nulové náklady na raznice.' },
+      automotive: { chain: 'SANDT 150 t + SA 150 + MELER B4 + VF Svařování', benefit: 'Velkosériový výsek akustických pěn a sendvičová kompletace pod jednou střechou bez mezioperačních převozů.' },
+      houby: { chain: 'SANDT 150 t + KAEW 50 t + Dvouvřetenová fréza PUR + MELER B4', benefit: 'Maximální vytěžení bloků pěny, lepení abraziva i 3D profilování při 15 000 ot/min.' },
+      kozenka: { chain: 'BULLMER ProCut 5000 + VF Svařovací lisy (40×90 / 60×80) + MELER B4', benefit: 'Kontinuální řezání z nekonečné role a čisté vodotěsné VF sváry bez šití.' },
+      filc: { chain: 'SANDT 150 t + SA 150 + Digitizér GERBER + AutoCAD 2D', benefit: 'Rychlý sériový výsek hutných technických filců a pryží s úsporou 10–18 % materiálu.' }
+    };
+    let lastMatcherText = '';
+
+    function renderMachines(list) {
+      const grid = document.getElementById('machinesGrid');
+      if (!grid) return;
+      grid.innerHTML = list.map(m => `
+        <article onclick="openMachineDetail('${m.id}')" role="button" tabindex="0" class="bento-card hover-ch02 overflow-hidden flex flex-col cursor-pointer group">
+          <div class="relative aspect-[16/10] bg-[#07090D] overflow-hidden border-b border-white/10">
+            <img src="${ytThumb(m.videoId)}" alt="${m.name}" loading="lazy" class="machine-photo w-full h-full object-cover" onerror="handleImgFallback(this, '${m.name}')">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/35"></div>
+            <span class="absolute top-2.5 left-2.5 font-mono text-[10px] px-2 py-0.5 rounded bg-obsidian/85 border border-white/15 text-cyanCad uppercase">${m.cat}</span>
+            <span class="absolute top-2.5 right-2.5 font-mono text-[10px] px-2 py-0.5 rounded bg-signal text-obsidian font-extrabold shadow">▶ VIDEO + DETAIL</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-ink text-base leading-snug group-hover:text-signal transition">${m.name}</h3>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${m.desc}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+              ${m.specs.map(s => `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-panel2 border border-white/10 text-ink/90">${s}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterMachines(cat) {
+      document.getElementById('matcherResult').classList.add('hidden');
+      document.querySelectorAll('[data-cat-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-cat-btn') === cat;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'px-3.5 py-2 rounded-lg font-mono text-xs bg-signal text-obsidian font-bold transition'
+          : 'px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition';
+      });
+      renderMachines(cat === 'all' ? machinesData : machinesData.filter(m => m.cat === cat));
+    }
+
+    function runMaterialMatcher(tag) {
+      const p = matcherProfiles[tag];
+      if (!p) return;
+      lastMatcherText = `Doporučený výrobní řetězec (${tag.toUpperCase()}): ${p.chain}`;
+      document.getElementById('matcherChain').textContent = 'DOPORUČENÝ ŘETĚZEC: ' + p.chain;
+      document.getElementById('matcherBenefit').textContent = p.benefit;
+      document.getElementById('matcherResult').classList.remove('hidden');
+      renderMachines(machinesData.filter(m => m.tags.includes(tag)));
+      document.querySelectorAll('[data-cat-btn]').forEach(btn => {
+        btn.setAttribute('aria-selected', 'false');
+        btn.className = 'px-3.5 py-2 rounded-lg font-mono text-xs bg-panel border border-white/10 text-muted hover:text-ink transition';
+      });
+    }
+
+    function resetMachineFilter() {
+      filterMachines('all');
+    }
+
+    function prefillInquiryFromMatcher() {
+      if (!lastMatcherText) return;
+      const ta = document.getElementById('inqNote');
+      ta.value = lastMatcherText + (ta.value ? '\n' + ta.value : '');
+      showToast('Řetězec přenesen do poptávky');
+    }
+
+    function renderSectors() {
+      const grid = document.getElementById('sectorsGrid');
+      if (!grid) return;
+      grid.innerHTML = sectorsData.map(s => `
+        <article onclick="openSectorDetail('${s.id}')" role="button" tabindex="0" class="bento-card hover-ch06 overflow-hidden flex flex-col cursor-pointer group">
+          <span class="reticle tl"></span><span class="reticle tr"></span><span class="reticle bl"></span><span class="reticle br"></span>
+          <div class="relative aspect-[16/10] bg-[#07090D] overflow-hidden border-b border-white/10">
+            <img src="${ytThumb(s.videoId)}" alt="${s.title}" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="handleImgFallback(this, '${s.title}')">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/35"></div>
+            <span class="absolute top-2.5 left-2.5 font-mono text-[10px] px-2 py-0.5 rounded bg-obsidian/85 border border-white/15 text-cyanCad">${s.code}</span>
+            <span class="absolute top-2.5 right-2.5 font-mono text-[10px] px-2 py-0.5 rounded bg-signal text-obsidian font-extrabold">▶ VIDEO</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-ink text-base group-hover:text-signal transition">${s.title}</h3>
+              <p class="text-xs text-muted mt-1.5 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+              ${s.specs.map(sp => `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-panel2 border border-white/10 text-ink/90">${sp}</span>`).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openMachineDetail(id) {
+      const m = machinesData.find(x => x.id === id);
+      if (m) openDetailModal({ code: 'MACHINE // ' + m.cat.toUpperCase(), videoId: m.videoId, title: m.name, desc: m.desc, specs: m.specs, benefit: m.benefit });
+    }
+
+    function openSectorDetail(id) {
+      const s = sectorsData.find(x => x.id === id);
+      if (s) openDetailModal({ code: s.code, videoId: s.videoId, title: s.title, desc: s.desc, specs: s.specs, benefit: s.benefit });
+    }
+
+    /* ==========================================================================
+       5. UNIVERZÁLNÍ PODROBNÝ VIDEO MODAL (YOUTUBE 2-CLICK + 60FPS CAD ZÁLOHA)
+       ========================================================================== */
+    let activeModalItem = null;
+    let modalCadRaf = null;
+    let modalCadActive = false;
+
+    function openDetailModal(item) {
+      activeModalItem = item;
+      modalCadActive = false;
+      if (modalCadRaf) { cancelAnimationFrame(modalCadRaf); modalCadRaf = null; }
+
+      document.getElementById('dvmCode').textContent = item.code;
+      document.getElementById('dvmTitle').textContent = item.title;
+      document.getElementById('dvmDesc').textContent = item.desc;
+      document.getElementById('dvmBenefit').textContent = item.benefit;
+      document.getElementById('dvmSpecs').innerHTML = (item.specs || []).map(s => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-panel2 border border-white/10 text-cyanCad">${s}</span>`).join('');
+
+      const poster = document.getElementById('dvmPosterImg');
+      poster.dataset.fallbackDone = '0';
+      poster.src = ytThumb(item.videoId);
+      poster.alt = item.title;
+
+      document.getElementById('dvmYtDirect').href = 'https://www.youtube.com/watch?v=' + item.videoId;
+      document.getElementById('dvmPosterWrap').classList.remove('hidden');
+      document.getElementById('dvmIframeWrap').classList.add('hidden');
+      document.getElementById('dvmIframeWrap').innerHTML = '';
+      document.getElementById('dvmCadWrap').classList.add('hidden');
+      document.getElementById('dvmToggleCadBtn').textContent = '⊞ 60fps CAD simulace (offline záloha)';
+      document.getElementById('detailVideoModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailVideoModal').classList.add('hidden');
+      document.getElementById('dvmIframeWrap').innerHTML = '';
+      modalCadActive = false;
+      if (modalCadRaf) { cancelAnimationFrame(modalCadRaf); modalCadRaf = null; }
+    }
+
+    function playModalYouTube() {
+      if (!activeModalItem) return;
+      modalCadActive = false;
+      if (modalCadRaf) { cancelAnimationFrame(modalCadRaf); modalCadRaf = null; }
+      document.getElementById('dvmPosterWrap').classList.add('hidden');
+      document.getElementById('dvmCadWrap').classList.add('hidden');
+      const wrap = document.getElementById('dvmIframeWrap');
+      wrap.classList.remove('hidden');
+      wrap.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${activeModalItem.videoId}?autoplay=1&rel=0&modestbranding=1" title="${activeModalItem.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    }
+
+    function toggleModalCadFallback() {
+      const cadWrap = document.getElementById('dvmCadWrap');
+      const btn = document.getElementById('dvmToggleCadBtn');
+      if (!modalCadActive) {
+        modalCadActive = true;
+        document.getElementById('dvmPosterWrap').classList.add('hidden');
+        document.getElementById('dvmIframeWrap').classList.add('hidden');
+        document.getElementById('dvmIframeWrap').innerHTML = '';
+        cadWrap.classList.remove('hidden');
+        btn.textContent = '◀ Zpět na YouTube náhled';
+        startModalCadCanvas();
+      } else {
+        modalCadActive = false;
+        if (modalCadRaf) { cancelAnimationFrame(modalCadRaf); modalCadRaf = null; }
+        cadWrap.classList.add('hidden');
+        document.getElementById('dvmPosterWrap').classList.remove('hidden');
+        btn.textContent = '⊞ 60fps CAD simulace (offline záloha)';
+      }
+    }
+
+    function startModalCadCanvas() {
+      const canvas = document.getElementById('dvmCadCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+      function frame() {
+        if (!modalCadActive) return;
+        const w = canvas.clientWidth || 640;
+        const h = canvas.clientHeight || 360;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        t += 0.018;
+        ctx.fillStyle = '#07090D';
+        ctx.fillRect(0, 0, w, h);
+
+        // CAD mřížka
+        ctx.strokeStyle = 'rgba(56,189,248,0.12)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+        // Simulace přesné dráhy nástroje
+        const cx = w / 2, cy = h / 2;
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const a = (i / 120) * Math.PI * 2;
+          const r = 85 + Math.sin(a * 3) * 22 + Math.cos(a * 2) * 14;
+          const px = cx + Math.cos(a) * r * 1.45;
+          const py = cy + Math.sin(a) * r * 0.9;
+          i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        // Pohyblivá hlava cutteru
+        const aCur = (t % (Math.PI * 2));
+        const rCur = 85 + Math.sin(aCur * 3) * 22 + Math.cos(aCur * 2) * 14;
+        const hx = cx + Math.cos(aCur) * rCur * 1.45;
+        const hy = cy + Math.sin(aCur) * rCur * 0.9;
+
+        ctx.strokeStyle = 'rgba(255,85,0,0.45)';
+        ctx.beginPath(); ctx.moveTo(hx, 0); ctx.lineTo(hx, h); ctx.moveTo(0, hy); ctx.lineTo(w, hy); ctx.stroke();
+        ctx.fillStyle = '#FF5500';
+        ctx.beginPath(); ctx.arc(hx, hy, 7, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#F3F5F8';
+        ctx.font = '12px "JetBrains Mono", monospace';
+        ctx.fillText(`ACTIVE: ${(activeModalItem?.title || '').slice(0, 44)}`, 16, h - 18);
+        modalCadRaf = requestAnimationFrame(frame);
+      }
+      modalCadRaf = requestAnimationFrame(frame);
+    }
+
+    function inquireFromDetailModal() {
+      if (!activeModalItem) return;
+      const ta = document.getElementById('inqNote');
+      ta.value = `Poptávka technologie: ${activeModalItem.title}\n` + ta.value;
+      closeDetailModal();
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      showToast('Technologie předvyplněna do poptávky');
+    }
+
+    /* ==========================================================================
+       6. PLNĚ FUNKČNÍ INTERAKTIVNÍ MAPA LOGISTIKY (LEAFLET.JS + ESRI ARCGIS)
+       ========================================================================== */
+    const HC_COORDS = [49.3198, 15.3242];
+    const logHubs = {
+      d1: { name: 'D1 Exit 90 Humpolec', coords: [49.5416, 15.3592], dist: '28 km', time: '25 min', color: '#10B981' },
+      jihlava: { name: 'Jihlava (Průmyslová zóna)', coords: [49.3961, 15.5912], dist: '26 km', time: '28 min', color: '#10B981' },
+      praha: { name: 'Praha (D1 západ)', coords: [50.0755, 14.4378], dist: '122 km', time: '1 h 25 min', color: '#38BDF8' },
+      brno: { name: 'Brno (D1 východ)', coords: [49.1951, 16.6068], dist: '115 km', time: '1 h 15 min', color: '#38BDF8' },
+      cb: { name: 'České Budějovice', coords: [48.9745, 14.4743], dist: '84 km', time: '1 h 05 min', color: '#38BDF8' },
+      dach: { name: 'Vídeň / Linz (DACH Export)', coords: [48.2082, 16.3738], dist: '172 km', time: '2 h 15 min', color: '#FF5500' }
+    };
+
+    let logisticsMap = null;
+    let mapTileLayers = {};
+    let activeTileLayer = null;
+    let activeRouteLine = null;
+    let hubMarkers = {};
+
+    function initLogisticsMap() {
+      const container = document.getElementById('logisticsMap');
+      if (!container || typeof L === 'undefined') return;
+
+      try {
+        logisticsMap = L.map('logisticsMap', { center: [49.32, 15.35], zoom: 7, scrollWheelZoom: false });
+
+        // Otevřené dlaždice Esri ArcGIS Online (bez blokování 403 a bez API klíče)
+        mapTileLayers.dark = L.layerGroup([
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles © Esri', maxZoom: 16 }),
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16 })
+        ]);
+        mapTileLayers.street = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles © Esri', maxZoom: 18 });
+        mapTileLayers.sat = L.layerGroup([
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: 'Tiles © Esri', maxZoom: 18 }),
+          L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18 })
+        ]);
+
+        activeTileLayer = mapTileLayers.dark.addTo(logisticsMap);
+
+        // Geodetické logistické okruhy 50 / 150 / 350 km kolem Horní Cerekve
+        L.circle(HC_COORDS, { radius: 50000, color: '#10B981', weight: 1.5, dashArray: '5,6', fillColor: '#10B981', fillOpacity: 0.06 }).addTo(logisticsMap);
+        L.circle(HC_COORDS, { radius: 150000, color: '#38BDF8', weight: 1.3, dashArray: '6,8', fillColor: '#38BDF8', fillOpacity: 0.035 }).addTo(logisticsMap);
+        L.circle(HC_COORDS, { radius: 350000, color: '#FF5500', weight: 1.1, dashArray: '4,8', fill: false }).addTo(logisticsMap);
+
+        // Pulzující centrální marker Horní Cerekev
+        const hcIcon = L.divIcon({
+          className: '',
+          html: '<div class="hc-pulse-marker"><span class="hc-pulse-ring"></span><span class="hc-pulse-dot"></span></div>',
+          iconSize: [22, 22], iconAnchor: [11, 11]
+        });
+        L.marker(HC_COORDS, { icon: hcIcon }).addTo(logisticsMap)
+          .bindPopup('<strong>CIBBAC s.r.o. (PMP)</strong><br>Kamenný Vrch 312, Horní Cerekev<br><span style="color:#10B981">ISO 9001 • Výrobní závod</span>');
+
+        // Markery 6 dopravních uzlů
+        Object.entries(logHubs).forEach(([key, h]) => {
+          const m = L.circleMarker(h.coords, { radius: 7, color: '#090A0D', weight: 2, fillColor: h.color, fillOpacity: 0.95 })
+            .addTo(logisticsMap)
+            .bindPopup(`<strong>${h.name}</strong><br>Vzdálenost: <b>${h.dist}</b><br>Dojezd: <span style="color:#10B981">${h.time}</span>`);
+          m.on('click', () => flyToHub(key));
+          hubMarkers[key] = m;
+        });
+
+        // Ochrana proti šedému plátnu při změně velikosti nebo zobrazení ve viewportu
+        const fixMapSize = () => { if (logisticsMap) logisticsMap.invalidateSize(true); };
+        setTimeout(fixMapSize, 300);
+        setTimeout(fixMapSize, 1000);
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fixMapSize).observe(container);
+        if (typeof IntersectionObserver !== 'undefined') {
+          new IntersectionObserver((entries) => { if (entries.some(e => e.isIntersecting)) fixMapSize(); }).observe(container);
+        }
+      } catch (e) {
+        container.innerHTML = '<div class="p-6 text-center font-mono text-xs text-muted">Mapa logistiky (Horní Cerekev 49.3198, 15.3242) čeká na připojení.</div>';
+      }
+    }
+
+    function setMapLayer(name) {
+      if (!logisticsMap || !mapTileLayers[name]) return;
+      if (activeTileLayer) logisticsMap.removeLayer(activeTileLayer);
+      activeTileLayer = mapTileLayers[name].addTo(logisticsMap);
+      document.querySelectorAll('[data-map-layer]').forEach(btn => {
+        const active = btn.getAttribute('data-map-layer') === name;
+        btn.className = active
+          ? 'px-2.5 py-1.5 rounded-lg bg-signal text-obsidian font-bold transition'
+          : 'px-2.5 py-1.5 rounded-lg bg-panel2 border border-white/10 text-muted hover:text-ink transition';
+      });
+    }
+
+    function flyToHub(key) {
+      const h = logHubs[key];
+      if (!logisticsMap || !h) return;
+      if (activeRouteLine) logisticsMap.removeLayer(activeRouteLine);
+      activeRouteLine = L.polyline([HC_COORDS, h.coords], { color: '#FF5500', weight: 3, dashArray: '8,8' }).addTo(logisticsMap);
+      logisticsMap.flyToBounds(L.latLngBounds([HC_COORDS, h.coords]).pad(0.35), { duration: 0.9 });
+      if (hubMarkers[key]) hubMarkers[key].openPopup();
+      document.getElementById('mapTelRoute').textContent = `Horní Cerekev → ${h.name}`;
+      document.getElementById('mapTelDist').textContent = h.dist;
+      document.getElementById('mapTelTime').textContent = h.time;
+    }
+
+    function resetLogisticsMap() {
+      if (!logisticsMap) return;
+      if (activeRouteLine) { logisticsMap.removeLayer(activeRouteLine); activeRouteLine = null; }
+      logisticsMap.closePopup();
+      logisticsMap.flyTo([49.32, 15.35], 7, { duration: 0.8 });
+      document.getElementById('mapTelRoute').textContent = 'Horní Cerekev → Celá ČR & DACH';
+      document.getElementById('mapTelDist').textContent = 'Okruhy 50 / 150 / 350 km';
+      document.getElementById('mapTelTime').textContent = 'Exit 90 D1 do 25 min';
+    }
+
+    /* ==========================================================================
+       7. JAZYKY (CZ / EN / DE — BEZ ČÍSEL V NAVIGACI)
+       ========================================================================== */
+    const i18n = {
+      cs: { nav_01:'Úvod', nav_02:'Stroje', nav_03:'Videa', nav_04:'Úspora', nav_06:'Obory', nav_07:'Komunita', nav_08:'Kontakt', cmd_btn:'Hledat', nav_cta:'Kalkulace do 48 h', hero_h1:'Maximum z každého milimetru. <span class="text-signal">Minimum odpadu.</span>', sec2_h2:'12 strojů a systémů pod jednou střechou' },
+      en: { nav_01:'Intro', nav_02:'Machines', nav_03:'Videos', nav_04:'Savings', nav_06:'Sectors', nav_07:'Community', nav_08:'Contact', cmd_btn:'Search', nav_cta:'Quote in 48h', hero_h1:'Maximum from every millimeter. <span class="text-signal">Minimum waste.</span>', sec2_h2:'12 Machines & Systems Under One Roof' },
+      de: { nav_01:'Start', nav_02:'Maschinen', nav_03:'Videos', nav_04:'Ersparnis', nav_06:'Branchen', nav_07:'Community', nav_08:'Kontakt', cmd_btn:'Suchen', nav_cta:'Angebot in 48h', hero_h1:'Maximum aus jedem Millimeter. <span class="text-signal">Minimum an Abfall.</span>', sec2_h2:'12 Maschinen & Systeme unter einem Dach' }
+    };
+    function setLanguage(lang) {
+      const dict = i18n[lang] || i18n.cs;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = active ? 'px-2 py-1 rounded bg-signal text-obsidian font-bold transition' : 'px-2 py-1 rounded text-muted hover:text-ink transition';
+      });
+      showToast('Jazyk přepnut: ' + lang.toUpperCase());
+    }
+
+    /* ==========================================================================
+       8. SEKCE #videa — 3D WEBGL ANIMACE (THREE.JS) PRO VŠECHNY 3 TECHNOLOGIE
+       ========================================================================== */
+    const videoChapters = [
+      { id: 'jMIrzWI4bdM', title: '01 // CNC řezání balistických a technických tkanin', meta: 'ID: jMIrzWI4bdM • Gerber S91 / Bullmer ProCut 5000', hud: 'GERBER S91 • 3D CNC CUTTER • KEVLAR ±0.15 mm' },
+      { id: 'cfM4wfVIr18', title: '02 // Velkosériový výsek na 150t mostových lisech', meta: 'ID: cfM4wfVIr18 • SANDT 160×200 cm / SA 150', hud: 'SANDT 150 t • 3D MOSTOVÝ LIS • VÝSEK PĚN & FILCŮ' },
+      { id: 'EjBoYS1uo_0', title: '03 // Kompletace: MELER B4, VF svařování & Fréza PUR', meta: 'ID: EjBoYS1uo_0 • Vícevrstvé díly na klíč', hud: 'MELER B4 + VF LIS + FRÉZA 15k RPM • 3D LINKA' }
+    ];
+    let activeVidIdx = 0, vidMode = 'sim', vidPlaying = true, vidProg = 0;
+
+    let simRenderer = null, simCamera = null, simScenes = [], simRefs = {};
+    let camTheta = 0.68, camPhi = 0.92, camRadius = 11.5;
+    let isOrbitDragging = false, lastDragX = 0, lastDragY = 0;
+
+    function createProceduralTexture(kind) {
+      const cv = document.createElement('canvas');
+      cv.width = 256; cv.height = 256;
+      const g = cv.getContext('2d');
+      if (kind === 'kevlar') {
+        g.fillStyle = '#B8901E'; g.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 8) {
+          for (let x = 0; x < 256; x += 8) {
+            g.fillStyle = ((x + y) / 8) % 2 === 0 ? '#D6AC32' : '#967214';
+            g.fillRect(x, y, 7, 7);
+          }
+        }
+      } else if (kind === 'vacuum') {
+        g.fillStyle = '#181D26'; g.fillRect(0, 0, 256, 256);
+        g.fillStyle = '#090C11';
+        for (let y = 8; y < 256; y += 16) {
+          for (let x = 8; x < 256; x += 16) {
+            g.beginPath(); g.arc(x, y, 2.2, 0, Math.PI * 2); g.fill();
+          }
+        }
+        g.strokeStyle = 'rgba(56,189,248,0.14)'; g.lineWidth = 1;
+        for (let i = 0; i <= 256; i += 64) {
+          g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
+          g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+        }
+      } else {
+        g.fillStyle = '#2B3240'; g.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 900; i++) {
+          g.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.12)';
+          g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(kind === 'kevlar' ? 4 : 3, kind === 'kevlar' ? 3 : 2);
+      return tex;
+    }
+
+    function addBaseStudioLights(scene) {
+      scene.background = new THREE.Color(0x06080D);
+      scene.fog = new THREE.FogExp2(0x06080D, 0.032);
+      scene.add(new THREE.HemisphereLight(0x88CCFF, 0x10141D, 0.9));
+      const key = new THREE.DirectionalLight(0xFFFFFF, 1.15);
+      key.position.set(7, 12, 8);
+      scene.add(key);
+      const rimOrange = new THREE.PointLight(0xFF5500, 1.5, 22);
+      rimOrange.position.set(-7, 5, -5);
+      scene.add(rimOrange);
+      const rimCyan = new THREE.PointLight(0x38BDF8, 1.2, 22);
+      rimCyan.position.set(7, 4, -6);
+      scene.add(rimCyan);
+      const grid = new THREE.GridHelper(22, 22, 0x243044, 0x111722);
+      grid.position.y = -1.6;
+      scene.add(grid);
+    }
+
+    function createContourShape3D(scale) {
+      const s = new THREE.Shape();
+      const k = scale || 1;
+      s.moveTo(-1.1 * k, -0.85 * k);
+      s.lineTo(1.1 * k, -0.85 * k);
+      s.quadraticCurveTo(1.3 * k, -0.85 * k, 1.3 * k, -0.6 * k);
+      s.lineTo(1.3 * k, 0.05 * k);
+      s.bezierCurveTo(1.3 * k, 0.25 * k, 0.6 * k, 0.15 * k, 0.55 * k, 0.55 * k);
+      s.lineTo(0.55 * k, 0.72 * k);
+      s.quadraticCurveTo(0.55 * k, 0.9 * k, 0.3 * k, 0.9 * k);
+      s.lineTo(-1.1 * k, 0.9 * k);
+      s.quadraticCurveTo(-1.3 * k, 0.9 * k, -1.3 * k, 0.7 * k);
+      s.lineTo(-1.3 * k, -0.65 * k);
+      s.quadraticCurveTo(-1.3 * k, -0.85 * k, -1.1 * k, -0.85 * k);
+      return s;
+    }
+
+    function buildScene0_CNC() {
+      const scene = new THREE.Scene();
+      addBaseStudioLights(scene);
+      const vacTex = createProceduralTexture('vacuum');
+      const kevTex = createProceduralTexture('kevlar');
+
+      const base = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.5, 5.2), new THREE.MeshStandardMaterial({ color: 0x161B24, metalness: 0.7, roughness: 0.35 }));
+      base.position.y = -1.35; scene.add(base);
+      const tableTop = new THREE.Mesh(new THREE.BoxGeometry(8.2, 0.18, 4.8), new THREE.MeshStandardMaterial({ map: vacTex, metalness: 0.45, roughness: 0.55 }));
+      tableTop.position.y = -1.01; scene.add(tableTop);
+
+      const railMat = new THREE.MeshStandardMaterial({ color: 0x8E9BAE, metalness: 0.88, roughness: 0.2 });
+      [-2.5, 2.5].forEach(z => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(8.4, 0.14, 0.16), railMat);
+        rail.position.set(0, -0.92, z); scene.add(rail);
+      });
+
+      for (let i = 0; i < 3; i++) {
+        const layer = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.06, 3.8), new THREE.MeshStandardMaterial({ map: kevTex, roughness: 0.65, metalness: 0.12 }));
+        layer.position.y = -0.88 + i * 0.065; scene.add(layer);
+      }
+
+      const gantry = new THREE.Group();
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x222938, metalness: 0.65, roughness: 0.35 });
+      const orangeMat = new THREE.MeshStandardMaterial({ color: 0xFF5500, metalness: 0.4, roughness: 0.35, emissive: 0x331100 });
+      [-2.5, 2.5].forEach(z => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 1.65, 0.32), legMat);
+        leg.position.set(0, -0.08, z); gantry.add(leg);
+      });
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.42, 5.4), legMat);
+      beam.position.set(0, 0.72, 0); gantry.add(beam);
+      const accentStrip = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.08, 5.1), orangeMat);
+      accentStrip.position.set(0, 0.94, 0); gantry.add(accentStrip);
+      scene.add(gantry);
+
+      const headGroup = new THREE.Group();
+      const carriage = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.72, 0.68), legMat);
+      carriage.position.y = 0.6; headGroup.add(carriage);
+      const spindleHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.85, 20), orangeMat);
+      spindleHousing.position.y = 0.08; headGroup.add(spindleHousing);
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.45, 0.12), new THREE.MeshStandardMaterial({ color: 0xE2E8F0, metalness: 0.95, roughness: 0.1 }));
+      blade.position.y = -0.52; headGroup.add(blade);
+      const laserRing = new THREE.Mesh(new THREE.RingGeometry(0.14, 0.2, 24), new THREE.MeshBasicMaterial({ color: 0xFF5500, side: THREE.DoubleSide }));
+      laserRing.rotation.x = -Math.PI / 2; laserRing.position.y = -0.71; headGroup.add(laserRing);
+      gantry.add(headGroup);
+
+      const pts2D = [];
+      const shapePts = createContourShape3D(1.15).getSpacedPoints(110);
+      shapePts.forEach(p => pts2D.push(new THREE.Vector3(p.x - 1.55, -0.71, p.y)));
+      shapePts.forEach(p => pts2D.push(new THREE.Vector3(-p.x + 1.55, -0.71, -p.y)));
+
+      scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts2D), new THREE.LineBasicMaterial({ color: 0x38BDF8 })));
+      const cutGeo = new THREE.BufferGeometry().setFromPoints(pts2D);
+      scene.add(new THREE.Line(cutGeo, new THREE.LineBasicMaterial({ color: 0xFF5500 })));
+
+      simRefs.cnc = { gantry, headGroup, blade, laserRing, pts: pts2D, cutGeo };
+      return scene;
+    }
+
+    function buildScene1_Press() {
+      const scene = new THREE.Scene();
+      addBaseStudioLights(scene);
+      const foamTex = createProceduralTexture('foam');
+      const steelDark = new THREE.MeshStandardMaterial({ color: 0x1A212E, metalness: 0.72, roughness: 0.35 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xCBD5E1, metalness: 0.92, roughness: 0.15 });
+      const orangeMat = new THREE.MeshStandardMaterial({ color: 0xFF5500, metalness: 0.45, roughness: 0.3 });
+
+      const bed = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.7, 4.6), steelDark);
+      bed.position.y = -1.25; scene.add(bed);
+      [[-3.2, -1.8], [3.2, -1.8], [-3.2, 1.8], [3.2, 1.8]].forEach(([x, z]) => {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 4.3, 20), chromeMat);
+        col.position.set(x, 0.85, z); scene.add(col);
+      });
+      const crown = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.65, 4.5), steelDark);
+      crown.position.y = 2.85; scene.add(crown);
+      [-1.7, 1.7].forEach(x => {
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.2, 24), orangeMat);
+        cyl.position.set(x, 3.65, 0); scene.add(cyl);
+      });
+
+      const ramGroup = new THREE.Group();
+      ramGroup.add(new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.52, 3.8), steelDark));
+      const ramTrim = new THREE.Mesh(new THREE.BoxGeometry(6.85, 0.1, 3.85), orangeMat);
+      ramTrim.position.y = -0.22; ramGroup.add(ramTrim);
+      [-1.7, 1.7].forEach(x => {
+        const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 2.2, 20), chromeMat);
+        piston.position.set(x, 1.2, 0); ramGroup.add(piston);
+      });
+      ramGroup.position.y = 1.45; scene.add(ramGroup);
+
+      const foamSheet = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.42, 3.2), new THREE.MeshStandardMaterial({ map: foamTex, color: 0x3A4558, roughness: 0.85 }));
+      foamSheet.position.y = -0.69; scene.add(foamSheet);
+
+      const dieGroup = new THREE.Group();
+      const dieGeo = new THREE.ExtrudeGeometry(createContourShape3D(0.58), { depth: 0.18, bevelEnabled: false });
+      dieGeo.rotateX(Math.PI / 2);
+      const dieMat = new THREE.MeshStandardMaterial({ color: 0x38BDF8, metalness: 0.85, roughness: 0.2, wireframe: true });
+      const cutPieceMat = new THREE.MeshStandardMaterial({ color: 0x10B981, roughness: 0.65, metalness: 0.1 });
+      const ejectedParts = [];
+      [[-1.7, -0.55, 0], [-0.4, -0.55, Math.PI], [0.9, -0.55, 0], [2.1, -0.55, Math.PI]].forEach(([x, z, rot]) => {
+        const die = new THREE.Mesh(dieGeo, dieMat);
+        die.position.set(x, -0.32, z + 0.55); die.rotation.y = rot; dieGroup.add(die);
+        const piece = new THREE.Mesh(dieGeo, cutPieceMat);
+        piece.position.set(x, -0.52, z + 0.55); piece.rotation.y = rot; scene.add(piece);
+        ejectedParts.push({ mesh: piece, baseX: x, baseZ: z + 0.55 });
+      });
+      scene.add(dieGroup);
+
+      const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.82, 48), new THREE.MeshBasicMaterial({ color: 0xFF5500, side: THREE.DoubleSide, transparent: true, opacity: 0 }));
+      shockRing.rotation.x = -Math.PI / 2; shockRing.position.y = -0.44; scene.add(shockRing);
+
+      simRefs.press = { ramGroup, foamSheet, shockRing, ejectedParts };
+      return scene;
+    }
+
+    function buildScene2_Assembly() {
+      const scene = new THREE.Scene();
+      addBaseStudioLights(scene);
+      const metalMat = new THREE.MeshStandardMaterial({ color: 0x1F2735, metalness: 0.72, roughness: 0.35 });
+      const orangeMat = new THREE.MeshStandardMaterial({ color: 0xFF5500, metalness: 0.45, roughness: 0.3 });
+      const copperMat = new THREE.MeshStandardMaterial({ color: 0xD97706, metalness: 0.85, roughness: 0.2 });
+
+      const conveyor = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.35, 3.0), metalMat);
+      conveyor.position.y = -1.35; scene.add(conveyor);
+      const belt = new THREE.Mesh(new THREE.BoxGeometry(9.4, 0.08, 2.5), new THREE.MeshStandardMaterial({ color: 0x0E1219, roughness: 0.9 }));
+      belt.position.y = -1.14; scene.add(belt);
+
+      // Stanice 1: MELER B4
+      const melerArm = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.2, 0.4), metalMat);
+      melerArm.position.set(-2.8, -0.1, -1.6); scene.add(melerArm);
+      const melerNozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.08, 0.65, 16), orangeMat);
+      melerNozzle.position.set(-2.8, 0.65, 0); scene.add(melerNozzle);
+      const sprayCone = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.35, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xF59E0B, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+      sprayCone.position.set(-2.8, -0.25, 0); scene.add(sprayCone);
+
+      // Stanice 2: VF Svařovací lis
+      const vfFrame = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.35, 2.9), metalMat);
+      vfFrame.position.set(0, 1.6, 0); scene.add(vfFrame);
+      const vfElectrode = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.35, 1.45), copperMat);
+      vfElectrode.position.set(0, 0.55, 0); scene.add(vfElectrode);
+      const vfGlow = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.06, 12, 36), new THREE.MeshBasicMaterial({ color: 0x38BDF8, transparent: true, opacity: 0 }));
+      vfGlow.rotation.x = Math.PI / 2; vfGlow.position.set(0, -0.78, 0); scene.add(vfGlow);
+
+      // Stanice 3: Dvouvřetenová fréza PUR (15 000 ot/min)
+      const millHead = new THREE.Group();
+      const millBody = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.48, 0.9), metalMat);
+      millBody.position.y = 0.75; millHead.add(millBody);
+      const spindles = [];
+      [-0.4, 0.4].forEach(dx => {
+        const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.06, 1.0, 12), new THREE.MeshStandardMaterial({ color: 0x10B981, metalness: 0.9, roughness: 0.15 }));
+        sp.position.set(dx, 0.05, 0); millHead.add(sp); spindles.push(sp);
+      });
+      millHead.position.set(2.8, 0.35, 0); scene.add(millHead);
+
+      // Sendvičový díl na lince
+      const workPiece = new THREE.Group();
+      const partShape = createContourShape3D(0.68);
+      const foamGeo = new THREE.ExtrudeGeometry(partShape, { depth: 0.28, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 });
+      foamGeo.rotateX(Math.PI / 2);
+      const baseFoam = new THREE.Mesh(foamGeo, new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 }));
+      baseFoam.position.y = -0.82; workPiece.add(baseFoam);
+
+      const topLayerGeo = new THREE.ExtrudeGeometry(partShape, { depth: 0.08, bevelEnabled: false });
+      topLayerGeo.rotateX(Math.PI / 2);
+      const topLayer = new THREE.Mesh(topLayerGeo, new THREE.MeshStandardMaterial({ color: 0x10B981, roughness: 0.5, metalness: 0.15 }));
+      topLayer.position.y = -0.72; workPiece.add(topLayer);
+      scene.add(workPiece);
+
+      simRefs.assembly = { melerNozzle, sprayCone, vfElectrode, vfGlow, millHead, spindles, workPiece, topLayer };
+      return scene;
+    }
+
+    function init3DVideoSim() {
+      const canvas = document.getElementById('videoSimCanvas');
+      const wrap = document.getElementById('videoSimWrap');
+      if (!canvas || !wrap || typeof THREE === 'undefined') return;
+      try {
+        simRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+        simRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        simCamera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
+        simScenes = [buildScene0_CNC(), buildScene1_Press(), buildScene2_Assembly()];
+
+        const resize3D = () => {
+          if (!simRenderer || !wrap) return;
+          const r = wrap.getBoundingClientRect();
+          const w = Math.max(320, Math.round(r.width));
+          const h = Math.max(180, Math.round(r.height));
+          simRenderer.setSize(w, h, false);
+          simCamera.aspect = w / h;
+          simCamera.updateProjectionMatrix();
+        };
+        resize3D();
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize3D).observe(wrap);
+        window.addEventListener('resize', resize3D);
+
+        const startDrag = (x, y) => { isOrbitDragging = true; lastDragX = x; lastDragY = y; };
+        const moveDrag = (x, y) => {
+          if (!isOrbitDragging) return;
+          camTheta -= (x - lastDragX) * 0.008;
+          camPhi = Math.max(0.32, Math.min(1.42, camPhi - (y - lastDragY) * 0.006));
+          lastDragX = x; lastDragY = y;
+        };
+        const endDrag = () => { isOrbitDragging = false; };
+
+        canvas.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+        canvas.addEventListener('touchstart', (e) => { if (e.touches[0]) startDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => { if (e.touches[0]) moveDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        canvas.addEventListener('touchend', endDrag);
+      } catch (err) {
+        simRenderer = null;
+      }
+    }
+
+    function reset3DCamera() { camTheta = 0.68; camPhi = 0.92; camRadius = 11.5; }
+
+    function selectVideoChapter(idx) {
+      activeVidIdx = idx; vidProg = 0;
+      const ch = videoChapters[idx];
+      document.getElementById('videoActiveTitle').textContent = ch.title;
+      document.getElementById('videoTechMeta').textContent = ch.meta;
+      const hud = document.getElementById('sim3dTelemetry');
+      if (hud) hud.textContent = ch.hud;
+      const url = 'https://www.youtube.com/watch?v=' + ch.id;
+      document.getElementById('ytDirectLinkBar').href = url;
+      document.getElementById('ytDirectLinkConsent').href = url;
+      document.querySelectorAll('[data-vid-card]').forEach(c => c.classList.toggle('border-signal/60', Number(c.getAttribute('data-vid-card')) === idx));
+      if (vidMode === 'yt') {
+        document.getElementById('ytIframeMount').innerHTML = '';
+        document.getElementById('ytIframeMount').classList.add('hidden');
+        document.getElementById('ytConsentBox').classList.remove('hidden');
+      }
+    }
+
+    function setVideoMode(mode) {
+      vidMode = mode;
+      document.getElementById('videoSimWrap').classList.toggle('hidden', mode !== 'sim');
+      document.getElementById('videoYtWrap').classList.toggle('hidden', mode !== 'yt');
+      document.getElementById('btnModeSim').className = mode === 'sim' ? 'px-2.5 py-1 rounded bg-signal text-obsidian font-bold' : 'px-2.5 py-1 rounded text-muted hover:text-ink';
+      document.getElementById('btnModeYt').className = mode === 'yt' ? 'px-2.5 py-1 rounded bg-signal text-obsidian font-bold' : 'px-2.5 py-1 rounded text-muted hover:text-ink';
+    }
+
+    function loadYouTubeIframe() {
+      const ch = videoChapters[activeVidIdx];
+      document.getElementById('ytConsentBox').classList.add('hidden');
+      const mount = document.getElementById('ytIframeMount'); mount.classList.remove('hidden');
+      mount.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${ch.id}?autoplay=1&rel=0&modestbranding=1" title="${ch.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    }
+
+    function toggleVideoPlay() { vidPlaying = !vidPlaying; document.getElementById('vidPlayBtn').textContent = vidPlaying ? '⏸ Pauza' : '▶ Přehrát'; }
+    function seekVideoSim(val) { vidProg = Number(val); }
+
+    function renderVideoSim() {
+      if (vidMode === 'sim' && simRenderer && simCamera && simScenes[activeVidIdx]) {
+        if (vidPlaying) vidProg = (vidProg + 0.14) % 100;
+        const tl = document.getElementById('vidTimeline');
+        if (tl) tl.value = Math.round(vidProg);
+        const lbl = document.getElementById('vidTimeLabel');
+        if (lbl) lbl.textContent = `00:${String(Math.floor((vidProg / 100) * 30)).padStart(2, '0')} / 00:30`;
+
+        const t = vidProg / 100;
+        if (!isOrbitDragging && vidPlaying) camTheta += 0.0022;
+        simCamera.position.set(
+          Math.sin(camTheta) * Math.sin(camPhi) * camRadius,
+          Math.cos(camPhi) * camRadius + 0.8,
+          Math.cos(camTheta) * Math.sin(camPhi) * camRadius
+        );
+        simCamera.lookAt(0, -0.35, 0);
+
+        if (activeVidIdx === 0 && simRefs.cnc) {
+          const { gantry, headGroup, blade, laserRing, pts, cutGeo } = simRefs.cnc;
+          const idx = Math.min(pts.length - 1, Math.floor(t * pts.length));
+          const p = pts[idx];
+          gantry.position.x = p.x;
+          headGroup.position.z = p.z;
+          blade.position.y = -0.52 + Math.sin(performance.now() * 0.06) * 0.05;
+          laserRing.scale.setScalar(1 + Math.sin(performance.now() * 0.015) * 0.14);
+          cutGeo.setDrawRange(0, idx + 1);
+        } else if (activeVidIdx === 1 && simRefs.press) {
+          const { ramGroup, foamSheet, shockRing, ejectedParts } = simRefs.press;
+          const cycle = (t * 2) % 1;
+          const stroke = Math.sin(cycle * Math.PI);
+          ramGroup.position.y = 1.65 - stroke * 1.9;
+          const compress = stroke > 0.72 ? (stroke - 0.72) / 0.28 : 0;
+          foamSheet.scale.y = 1 - compress * 0.45;
+          foamSheet.position.y = -0.69 - compress * 0.09;
+          shockRing.scale.setScalar(0.8 + compress * 3.8);
+          shockRing.material.opacity = compress * 0.85;
+          const ejectPhase = cycle > 0.65 ? (cycle - 0.65) / 0.35 : 0;
+          ejectedParts.forEach((ep) => {
+            ep.mesh.position.y = -0.52 + Math.sin(ejectPhase * Math.PI) * 0.45;
+            ep.mesh.position.z = ep.baseZ + ejectPhase * 0.9;
+          });
+        } else if (activeVidIdx === 2 && simRefs.assembly) {
+          const { melerNozzle, sprayCone, vfElectrode, vfGlow, millHead, spindles, workPiece, topLayer } = simRefs.assembly;
+          const posX = -3.6 + t * 7.2;
+          workPiece.position.x = posX;
+
+          const inGlue = posX < -1.6;
+          sprayCone.visible = inGlue;
+          melerNozzle.position.z = inGlue ? Math.sin(t * 90) * 0.45 : 0;
+          sprayCone.position.z = melerNozzle.position.z;
+
+          const glueDone = Math.max(0, Math.min(1, (posX + 1.6) / 0.9));
+          topLayer.position.y = -0.72 + (1 - glueDone) * 1.4;
+          const inVf = Math.abs(posX) < 0.95;
+          const vfPress = inVf ? Math.cos((posX / 0.95) * (Math.PI / 2)) : 0;
+          vfElectrode.position.y = 0.75 - vfPress * 1.15;
+          vfGlow.material.opacity = vfPress > 0.65 ? (0.4 + Math.sin(performance.now() * 0.03) * 0.4) : 0;
+          vfGlow.scale.setScalar(0.95 + vfPress * 0.25);
+
+          const inMill = posX > 1.4;
+          const millDrop = inMill ? Math.sin(Math.min(1, (posX - 1.4) / 2.2) * Math.PI) : 0;
+          millHead.position.y = 0.6 - millDrop * 0.95;
+          millHead.position.z = inMill ? Math.sin(t * 75) * 0.42 : 0;
+          spindles.forEach(sp => { sp.rotation.y += inMill ? 0.55 : 0.12; });
+        }
+
+        simRenderer.render(simScenes[activeVidIdx], simCamera);
+      }
+      requestAnimationFrame(renderVideoSim);
+    }
+
+    /* ==========================================================================
+       9. NESTING SPLIT-VIEW, ANIMACE ŘEZNÉ DRÁHY & ROI KALKULAČKA
+       ========================================================================== */
+    function updateSplitPosition(pct) {
+      const x = 60 + (Number(pct) / 100) * 600;
+      const clip = document.getElementById('splitClipRect');
+      const div = document.getElementById('splitDivider');
+      if (clip) { clip.setAttribute('x', x); clip.setAttribute('width', 720 - x); }
+      if (div) {
+        const line = div.querySelector('line');
+        const circ = div.querySelector('circle');
+        const txt = div.querySelector('text');
+        if (line) { line.setAttribute('x1', x); line.setAttribute('x2', x); }
+        if (circ) circ.setAttribute('cx', x);
+        if (txt) txt.setAttribute('x', x);
+      }
+    }
+
+    function setNestingView(mode) {
+      document.querySelectorAll('[data-nest-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-nest-btn') === mode;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-lg bg-signal text-obsidian font-bold'
+          : 'px-3 py-1.5 rounded-lg bg-panel2 border border-white/10 text-muted hover:text-ink';
+      });
+      const sliderWrap = document.getElementById('splitSliderWrap');
+      const div = document.getElementById('splitDivider');
+      if (mode === 'std') {
+        updateSplitPosition(110);
+        if (sliderWrap) sliderWrap.classList.add('opacity-40', 'pointer-events-none');
+        if (div) div.style.opacity = '0';
+      } else if (mode === 'opt') {
+        updateSplitPosition(-10);
+        if (sliderWrap) sliderWrap.classList.add('opacity-40', 'pointer-events-none');
+        if (div) div.style.opacity = '0';
+      } else {
+        if (sliderWrap) sliderWrap.classList.remove('opacity-40', 'pointer-events-none');
+        if (div) div.style.opacity = '1';
+        updateSplitPosition(document.getElementById('nestingSplitRange').value);
+      }
+    }
+
+    function animateCutPath() {
+      setNestingView('opt');
+      const parts = document.querySelectorAll('#optPartsGroup .cut-part');
+      parts.forEach((p, idx) => {
+        p.classList.remove('cut-part-active');
+        setTimeout(() => { p.classList.add('cut-part-active'); }, idx * 140);
+      });
+      showToast('Simulace CNC řezné dráhy (8 zaklesnutých dílů)');
+    }
+
+    const roiPresets = {
+      kevlar: { area: 900, price: 1450, waste: 27, save: 14 },
+      pur: { area: 2800, price: 320, waste: 29, save: 15 },
+      filc: { area: 1800, price: 240, waste: 28, save: 13 },
+      pryz: { area: 1100, price: 580, waste: 30, save: 16 }
+    };
+
+    function applyCalcPreset(key) {
+      const p = roiPresets[key];
+      if (!p) return;
+      document.getElementById('calcArea').value = p.area;
+      document.getElementById('calcPrice').value = p.price;
+      document.getElementById('calcWaste').value = p.waste;
+      document.getElementById('calcSavePct').value = p.save;
+      recalcROI();
+    }
+
+    let lastRoiSummary = '';
+    function recalcROI() {
+      const area = Number(document.getElementById('calcArea').value);
+      const price = Number(document.getElementById('calcPrice').value);
+      const waste = Number(document.getElementById('calcWaste').value);
+      const savePct = Number(document.getElementById('calcSavePct').value);
+
+      const savedM2Month = Math.round(area * (savePct / 100));
+      const monthly = Math.round(savedM2Month * price);
+      const yearly = monthly * 12;
+      const savedM2Year = savedM2Month * 12;
+      const savedKgYear = Math.round(savedM2Year * 0.6);
+
+      document.getElementById('valArea').textContent = area.toLocaleString('cs-CZ');
+      document.getElementById('valPrice').textContent = price.toLocaleString('cs-CZ');
+      document.getElementById('valWaste').textContent = waste;
+      document.getElementById('valSavePct').textContent = savePct;
+
+      document.getElementById('outMonthly').textContent = monthly.toLocaleString('cs-CZ') + ' Kč';
+      document.getElementById('outYearly').textContent = yearly.toLocaleString('cs-CZ') + ' Kč';
+      document.getElementById('outSavedM2').textContent = savedM2Year.toLocaleString('cs-CZ') + ' m² / rok';
+      document.getElementById('outSavedKg').textContent = '~' + savedKgYear.toLocaleString('cs-CZ') + ' kg / rok';
+
+      lastRoiSummary = `ROI Odhad CIBBAC: Spotřeba ${area} m²/měs., cena ${price} Kč/m², současný odpad ${waste} %, cílová úspora ${savePct} % => Úspora ${monthly.toLocaleString('cs-CZ')} Kč/měs. (${yearly.toLocaleString('cs-CZ')} Kč/rok, ${savedM2Year.toLocaleString('cs-CZ')} m²/rok).`;
+    }
+
+    function transferCalcToInquiry() {
+      const ta = document.getElementById('inqNote');
+      ta.value = lastRoiSummary + (ta.value ? '\n' + ta.value : '');
+      document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' });
+      showToast('Výpočet ROI přenesen do poptávky');
+    }
+
+    function copyRoiReport() {
+      copyTextWithToast(lastRoiSummary, 'Technický ROI report zkopírován');
+    }
+
+    /* ==========================================================================
+       10. POPTÁVKOVÝ FORMULÁŘ (DRAG & DROP DXF), COMMAND PALETTE, MODALY, TOAST
+       ========================================================================== */
+    let attachedFileName = '';
+    function handleDxfFile(file) {
+      if (!file) return;
+      attachedFileName = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+      document.getElementById('dxfFileStatus').innerHTML = `<span class="text-emeraldCad font-bold">✓ Přiložen soubor: ${attachedFileName}</span>`;
+      showToast('Výkres připraven k odeslání');
+    }
+
+    function initDxfDropZone() {
+      const dz = document.getElementById('dxfDropZone');
+      if (!dz) return;
+      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('border-signal', 'bg-signal/10'); }));
+      ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('border-signal', 'bg-signal/10'); }));
+      dz.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.[0]) handleDxfFile(e.dataTransfer.files[0]); });
+    }
+
+    function submitB2BInquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('inqName').value.trim();
+      const contact = document.getElementById('inqContact').value.trim();
+      const model = document.getElementById('inqModel').value;
+      const note = document.getElementById('inqNote').value.trim();
+      const nda = document.getElementById('inqNda').checked ? 'ANO (vyžaduji NDA)' : 'Ne';
+      const ref = 'CIB-' + String(Date.now()).slice(-6);
+
+      const subject = encodeURIComponent(`[Poptávka ${ref}] ${name} — ${model}`);
+      const body = encodeURIComponent(
+        `Referenční kód: ${ref}\nJméno / Firma: ${name}\nKontakt: ${contact}\nModel spolupráce: ${model}\nPožadavek NDA: ${nda}\nPřiložený výkres: ${attachedFileName || 'Bez přílohy (zašlu e-mailem)'}\n\nZadání:\n${note}`
+      );
+      document.getElementById('inqRefCode').textContent = ref;
+      document.getElementById('inqMailtoLink').href = `mailto:palan.lukas@cibbac.cz?cc=mekuta.petr@cibbac.cz&subject=${subject}&body=${body}`;
+      document.getElementById('inquirySuccessBox').classList.remove('hidden');
+      showToast('Poptávka připravena (' + ref + ')');
+    }
+
+    /* Command Palette ⌘K */
+    const cmdItems = [
+      { label: 'Hero CAD Media Inspector', target: '#uvod', tag: 'ÚVOD' },
+      { label: 'Strojní park (12 strojů s fotkami & videi)', target: '#stroje', tag: 'STROJE' },
+      { label: 'Výroba v pohybu (3D WebGL animace)', target: '#videa', tag: 'VIDEO' },
+      { label: 'Split Nesting & ROI Kalkulačka', target: '#ekonomika', tag: 'ROI' },
+      { label: 'Obory & Obchodní modely', target: '#obory', tag: 'OBORY' },
+      { label: 'Interaktivní mapa logistiky (Leaflet)', target: '#mapa', tag: 'LOGISTIKA' },
+      { label: 'Poptávkový terminál DXF do 48 h', target: '#kontakt', tag: 'KONTAKT' }
+    ];
+
+    function openCmdPalette() {
+      document.getElementById('cmdPalette').classList.remove('hidden');
+      const i = document.getElementById('cmdInput');
+      i.value = '';
+      renderCmdResults('');
+      setTimeout(() => i.focus(), 40);
+    }
+    function closeCmdPalette() { document.getElementById('cmdPalette').classList.add('hidden'); }
+    function renderCmdResults(q) {
+      const needle = (q || '').toLowerCase();
+      const box = document.getElementById('cmdResults');
+      const matches = [
+        ...cmdItems.filter(x => x.label.toLowerCase().includes(needle) || x.tag.toLowerCase().includes(needle)),
+        ...machinesData.filter(m => m.name.toLowerCase().includes(needle)).map(m => ({ label: m.name, machineId: m.id, tag: 'STROJ' }))
+      ];
+      box.innerHTML = matches.slice(0, 8).map(item => `
+        <button type="button" onclick="${item.machineId ? `closeCmdPalette();openMachineDetail('${item.machineId}')` : `closeCmdPalette();document.querySelector('${item.target}').scrollIntoView({behavior:'smooth'})`}" class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-white/10 text-left text-xs text-ink transition">
+          <span>${item.label}</span>
+          <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-signal/15 text-signal">${item.tag}</span>
+        </button>
+      `).join('') || '<div class="p-4 text-center text-xs text-muted">Žádný výsledek</div>';
+    }
+
+    function openGdprModal() { document.getElementById('gdprModal').classList.remove('hidden'); }
+    function closeGdprModal() { document.getElementById('gdprModal').classList.add('hidden'); }
+    function showCookieBar() { document.getElementById('cookieBar').classList.remove('hidden'); }
+    function acceptCookies(level) {
+      try { localStorage.setItem('cibbac_cookies_v2', level); } catch (e) {}
+      document.getElementById('cookieBar').classList.add('hidden');
+      showToast('Nastavení cookies uloženo');
+    }
+
+    /* Bezpečné kopírování (kompatibilní s iframe sandboxem) */
+    function copyTextWithToast(text, msg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg || 'Zkopírováno');
+      } catch (e) {
+        showToast('Kopírování se nezdařilo');
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    /* Klávesové zkratky (⌘K / Ctrl+K a ESC) */
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); }
+      if (e.key === 'Escape') { closeDetailModal(); closeCmdPalette(); closeGdprModal(); }
+    });
+
+    /* ==========================================================================
+       INICIALIZACE PO NAČTENÍ STRÁNKY
+       ========================================================================== */
+    window.addEventListener('resize', () => drawRulers());
+    window.onload = function () {
+      initOceanWaves();
+      drawRulers();
+      setHeroMedia(0);
+      renderMachines(machinesData);
+      renderSectors();
+      recalcROI();
+      initDxfDropZone();
+      initLogisticsMap();
+      init3DVideoSim();
+      try { if (localStorage.getItem('cibbac_cookies_v2')) document.getElementById('cookieBar').classList.add('hidden'); } catch (e) {}
+      requestAnimationFrame(renderVideoSim);
+    };
+  </script>
+</body>
+</html>
